@@ -100,33 +100,33 @@ const projects = [
   },
   {
     id: 4,
-    slug: "clinic-management-system",
+    slug: "vehicules-saas",
     order: 2,
-    title: { fr: "Système de Gestion de Clinique", en: "Clinic Management System" },
-    kind: { fr: "Application métier full stack", en: "Full-stack business application" },
+    title: { fr: "Véhicules SaaS — location et vente", en: "Véhicules SaaS — Rental and Sales Platform" },
+    kind: { fr: "Application métier", en: "Business application" },
     description: {
-      fr: "Application de clinique dédiée aux patients, consultations, prescriptions, rendez-vous et dossiers médicaux.",
-      en: "Clinic application for patients, consultations, prescriptions, appointments, and medical records."
+      fr: "Plateforme de location et de vente de véhicules pour les agences de Cotonou et d’Abomey-Calavi : parc, calendrier, demandes, contrats et états des lieux.",
+      en: "Vehicle rental and sales platform for agencies in Cotonou and Abomey-Calavi: fleet, calendar, requests, contracts, and inspections."
     },
     overview: {
-      fr: "Cette application organise plusieurs tâches d’une clinique dans une interface de gestion : suivi des patients, consultations, prescriptions, rendez-vous et historique médical.",
-      en: "This application brings several clinic workflows into one management interface: patient records, consultations, prescriptions, appointments, and medical history."
+      fr: "Véhicules SaaS est une application métier en cours de développement, destinée aux agences de location de Cotonou et d’Abomey-Calavi. Chaque entreprise publie ses voitures et ses motos, tient à jour son parc et son calendrier de disponibilité, reçoit les demandes de réservation ou d’achat et produit les contrats de location et les états des lieux. Les clients et les agences règlent directement entre eux ; la plateforme ne traite que l’abonnement des agences, validé après un paiement par mobile money.",
+      en: "Véhicules SaaS is a business application under development for rental agencies in Cotonou and Abomey-Calavi. Each company publishes its cars and motorbikes, keeps its fleet and availability calendar up to date, receives rental or purchase requests, and produces rental contracts and vehicle inspections. Customers and agencies settle directly with each other; the platform only handles agency subscriptions, validated after a mobile money payment."
     },
     highlights: {
-      fr: ["Authentification avec rôles Admin, Médecin et Secrétaire.", "Gestion des utilisateurs et des dossiers patients.", "Consultations, prescriptions, rendez-vous et historique médical.", "Stockage de documents et export PDF."],
-      en: ["Authentication with Admin, Doctor, and Secretary roles.", "User and patient record management.", "Consultations, prescriptions, appointments, and medical history.", "Document storage and PDF export."]
+      fr: ["Parc, calendrier de disponibilité et demandes de réservation ou d’achat pour chaque agence.", "Publication d’un véhicule avec 3 à 10 photos, tarifs et conditions.", "Contrats de location et états des lieux produits depuis la demande.", "Espaces distincts pour les agences, les clients, les agents et l’administration.", "Abonnement des agences payé par mobile money, puis validé manuellement."],
+      en: ["Fleet, availability calendar, and rental or purchase requests for each agency.", "Vehicle listings with 3 to 10 photos, rates, and conditions.", "Rental contracts and vehicle inspections generated from the request.", "Separate areas for agencies, customers, agents, and administration.", "Agency subscription paid by mobile money, then validated manually."]
     },
     technical: {
-      fr: "Le dépôt sépare l’interface et le serveur : React avec Tailwind CSS côté frontend, Node.js et Express côté backend, et SQLite pour les données. Cette structure distingue l’interface des opérations métier et du stockage.",
-      en: "The repository separates the interface and server: React with Tailwind CSS on the frontend, Node.js and Express on the backend, and SQLite for data. This structure separates the interface from business operations and storage."
+      fr: "Le serveur repose sur Symfony 7.4 LTS, Doctrine ORM, PostgreSQL et Twig. PostgreSQL verrouille les périodes de disponibilité pour empêcher deux réservations qui se chevauchent. Les styles sont compilés avec npm, les parcours sont couverts par PHPUnit et GitHub Actions exécute la suite à chaque modification. Un cahier des charges v1.2 accompagne le dépôt.",
+      en: "The server is built on Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig. PostgreSQL locks availability periods to prevent overlapping bookings. Styles are compiled with npm, workflows are covered by PHPUnit, and GitHub Actions runs the suite on every change. A v1.2 specification ships with the repository."
     },
     note: {
-      fr: "Le dépôt fournit des instructions de lancement séparées pour le frontend et le backend ; aucune démo publique n’est liée à cette fiche.",
-      en: "The repository provides separate startup instructions for the frontend and backend; no public demo is linked from this page."
+      fr: "Projet en cours, démarré fin novembre 2026 : il n’y a pas encore de démo publique. Le dépôt est public et le cahier des charges y est joint ; une capture sera ajoutée quand les parcours principaux seront terminés.",
+      en: "Work in progress, started in late November 2026: there is no public demo yet. The repository is public and includes the specification; a screenshot will be added once the main workflows are complete."
     },
-    tags: ["React", "Tailwind CSS", "Node.js", "Express", "SQLite"],
-    cover: "clinic",
-    github: "https://github.com/dev-Chris06/Systeme_de_Gestion_de_Clinique",
+    tags: ["Symfony", "PostgreSQL", "Twig", "PHPUnit"],
+    cover: "agency",
+    github: "https://github.com/dev-Chris06/vehicules-saas",
     demo: null
   },
   {
