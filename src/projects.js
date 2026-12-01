@@ -158,6 +158,7 @@ const projects = [
     tags: ["React Native", "Expo", "TypeScript", "SQLite"],
     cover: "budget",
     github: "https://github.com/dev-Chris06/expense-tracker-expo",
+    apkRelease: "https://github.com/dev-Chris06/expense-tracker-expo/releases/latest",
     demo: null
   },
   {

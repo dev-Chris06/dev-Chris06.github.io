@@ -363,6 +363,9 @@ function projectVars(page, project) {
     tags: project.tags.map((tag) => `<span class="project-tag" role="listitem">${escapeHtml(tag)}</span>`).join(""),
     highlights: localized(project, "highlights", lang).map((item) => `<li>${escapeHtml(item)}</li>`).join(""),
     demoLink: demoLink(project, lang),
+    apkLink: project.apkRelease
+      ? `<a class="btn-primary" href="${escapeHtml(project.apkRelease)}">${escapeHtml(t(lang, "projects.downloadApk"))}</a>`
+      : "",
     githubLink: githubLink(project, lang),
   };
 }
