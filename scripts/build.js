@@ -203,21 +203,40 @@ function demoLink(project, lang, attributes = "") {
   return `<a class="btn-demo" href="${escapeHtml(project.demo)}"${attributes}>${escapeHtml(t(lang, "projects.demo"))}</a>`;
 }
 
+/** Real project captures; existing typographic covers remain the fallback. */
+function projectVisual(page, project, detail = false) {
+  const title = escapeHtml(localized(project, "title", page.lang));
+  const kind = escapeHtml(localized(project, "kind", page.lang));
+  const classes = `project-cover project-cover--${escapeHtml(project.cover)}${detail ? " project-detail-cover" : ""}`;
+  if (!project.image) {
+    return `<div class="${classes}" style="view-transition-name: cover-${escapeHtml(project.slug)}" aria-hidden="true"><span class="cover-label">${kind}</span><span class="cover-title">${title}</span></div>`;
+  }
+  const image = captureImage(page, project.image);
+  return `<div class="${classes} has-screenshot${project.image.mobile ? " screenshot-mobile" : ""}" style="view-transition-name: cover-${escapeHtml(project.slug)}">${detail ? `<a href="${escapeHtml(relativeLink(page.path, project.image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${image}</a>` : image}</div>`;
+}
+
+function captureImage(page, image) {
+  if (!image.alt?.fr || !image.alt?.en || !fs.existsSync(path.join(ROOT, image.src))) {
+    throw new Error(`Capture absente ou description FR/EN manquante : ${image.src}`);
+  }
+  return `<img class="project-capture" src="${escapeHtml(relativeLink(page.path, image.src))}" alt="${escapeHtml(image.alt[page.lang])}" loading="lazy" decoding="async" />`;
+}
+
+function captureGallery(page, project) {
+  if (!project.screenshots?.length) return "";
+  return `<section class="project-captures" aria-labelledby="captures-title"><h2 id="captures-title">${escapeHtml(t(page.lang, "detail.captures"))}</h2><div class="project-capture-grid">${project.screenshots.map((image) => `<a class="project-extra-capture${image.mobile ? " screenshot-mobile" : ""}" href="${escapeHtml(relativeLink(page.path, image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${captureImage(page, image)}</a>`).join("")}</div></section>`;
+}
+
 function buildProjectCards(page) {
   const { lang } = page;
   const external = ' target="_blank" rel="noopener"';
   return projects
     .map((project) => {
       const title = escapeHtml(localized(project, "title", lang));
-      const kind = escapeHtml(localized(project, "kind", lang));
       const detailHref = escapeHtml(relativeLink(page.path, projectPath(project, lang)));
       const tags = project.tags.map((tag) => `<span class="project-tag">${escapeHtml(tag)}</span>`).join("");
-      const slug = escapeHtml(project.slug);
       return `            <article class="project-card">
-              <div class="project-cover project-cover--${escapeHtml(project.cover)}" style="view-transition-name: cover-${slug}" aria-hidden="true">
-                <span class="cover-label">${kind}</span>
-                <span class="cover-title">${title}</span>
-              </div>
+              ${projectVisual(page, project)}
               <div class="project-body">
                 <h3 class="project-title">${title}</h3>
                 <p class="project-description">${escapeHtml(localized(project, "description", lang))}</p>
@@ -360,6 +379,8 @@ function projectVars(page, project) {
     note,
     noteClass: note ? "project-note" : "project-note is-hidden",
     cover: project.cover,
+    visual: projectVisual(page, project, true),
+    screenshotGallery: captureGallery(page, project),
     tags: project.tags.map((tag) => `<span class="project-tag" role="listitem">${escapeHtml(tag)}</span>`).join(""),
     highlights: localized(project, "highlights", lang).map((item) => `<li>${escapeHtml(item)}</li>`).join(""),
     demoLink: demoLink(project, lang),

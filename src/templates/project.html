@@ -84,9 +84,11 @@
           <p id="project-long-desc">{{overview}}</p>
         </div>
         <figure class="project-main-image">
-          <div id="project-detail-cover" class="project-cover project-detail-cover project-cover--{{cover}}" style="view-transition-name: cover-{{slug}}" aria-hidden="true"><span class="cover-label">{{kind}}</span><span class="cover-title">{{title}}</span></div>
+          {{html:visual}}
         </figure>
       </section>
+
+{{html:screenshotGallery}}
 
       <div class="project-detail-grid">
         <section class="project-detail-card" aria-labelledby="project-highlights-title">

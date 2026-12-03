@@ -112,18 +112,20 @@
           <p id="project-long-desc">Dépenses Perso lets users record expenses and income, set budgets, and understand how they change over time. Budget tracking works offline, with no account or server sync: data is stored in SQLite on the phone. Following an initial comparison with Flutter, development focused on the Expo / React Native version. The project is presented using fictional demonstration data.</p>
         </div>
         <figure class="project-main-image">
-          <div id="project-detail-cover" class="project-cover project-detail-cover project-cover--budget" style="view-transition-name: cover-expense-tracker" aria-hidden="true"><span class="cover-label">React Native mobile app</span><span class="cover-title">Dépenses Perso — Budget Tracker</span></div>
+          <div class="project-cover project-cover--budget project-detail-cover has-screenshot" style="view-transition-name: cover-expense-tracker"><a href="../../assets/img/screenshots/depenses-icone.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img class="project-capture" src="../../assets/img/screenshots/depenses-icone.png" alt="Original Dépenses Perso app icon" loading="lazy" decoding="async" /></a></div>
         </figure>
       </section>
+
+
 
       <div class="project-detail-grid">
         <section class="project-detail-card" aria-labelledby="project-highlights-title">
           <h2 id="project-highlights-title">Key features</h2>
-          <ul id="project-highlights" class="project-highlights"><li>Expenses and income with customizable categories; one shared currency selected from 154 currencies.</li><li>Overall and per-category monthly budgets, visual thresholds at 80% and 100%, and suggestions based on the previous three months.</li><li>Case- and accent-insensitive search, filters, and sorting by date or amount.</li><li>Monthly statistics, category breakdown, and a six-month chart.</li><li>Monthly recurring transactions and configurable local reminders.</li><li>JSON backups, restore, and CSV export; optional automatic backup when opening or returning to the app after seven days.</li><li>Light and dark themes, a rounded translucent navigation bar, and an integrated add button.</li></ul>
+          <ul id="project-highlights" class="project-highlights"><li>Expenses and income with customizable categories; one shared currency selected from 154 currencies.</li><li>Overall and per-category monthly budgets, visual thresholds at 80% and 100%, and suggestions based on the previous three months.</li><li>Case- and accent-insensitive search, filters, and sorting by date or amount.</li><li>Monthly statistics, category breakdown, and a six-month chart.</li><li>Monthly recurring transactions and configurable local reminders.</li><li>JSON backups, restore, and CSV export; optional automatic backup when opening or returning to the app after seven days.</li><li>Light and dark themes, a glass navigation capsule inspired by Loady, and an integrated add button.</li></ul>
         </section>
         <section class="project-detail-card" aria-labelledby="project-technical-title">
           <h2 id="project-technical-title">Technical implementation</h2>
-          <p id="project-technical">The app uses Expo SDK 58, React Native, and Expo Router, with strict TypeScript. SQLite stores data using versioned migrations and transactional restore. As of December 2, 2026, CI passes 152 Jest tests across 11 suites, including migrations and restore on a real in-memory SQLite database, along with type checking and linting. Dependency auditing blocks moderate or higher alerts. GitHub Actions builds, signs, and publishes an APK for each version tag; a manual workflow checks startup on Android 7 to 16 emulators.</p>
+          <p id="project-technical">The app uses Expo SDK 58, React Native, and Expo Router, with strict TypeScript. SQLite stores data using versioned migrations and transactional restore. As of December 3, 2026, CI passes 152 Jest tests across 11 suites, including migrations and restore on a real in-memory SQLite database, along with type checking and linting. Dependency auditing blocks moderate or higher alerts. GitHub Actions builds, signs, and publishes an APK for each version tag; a manual workflow checks startup on Android 7 to 16 emulators.</p>
         </section>
       </div>
 

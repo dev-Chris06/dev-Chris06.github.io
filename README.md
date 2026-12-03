@@ -120,7 +120,9 @@ git push origin main
 
 ### Visuels des projets
 
-Les cartes utilisent des couvertures typographiques générées en CSS, et non des photos génériques présentées comme captures des applications. Remplace-les par de vraies captures lorsque tu en auras, en mettant à jour le rendu des cartes dans `scripts/build.js`, le modèle `src/templates/project.html` et les données dans `src/projects.js`.
+Les cartes de Password Manager et Loady utilisent des captures réelles, avec des textes alternatifs en français et en anglais. Dépenses Perso utilise son icône originale et Bénin Tech Labs son logo. Les autres projets gardent une couverture typographique explicite. Aucune image générique n’est présentée comme une capture d’application.
+
+Les champs optionnels `image` et `screenshots` de `src/projects.js` acceptent `src`, `alt: { fr, en }` et `mobile: true` pour une capture de téléphone. Les fichiers sont placés dans `assets/img/screenshots/`. La génération vérifie leur présence ; les captures des fiches peuvent être ouvertes en taille réelle.
 
 > `assets/img/og-image.png` (français) et `assets/img/og-image-en.png` (anglais) servent d'image de partage social (Open Graph / X) sur l'accueil et la page confidentialité. Chaque page projet utilise sa propre image, `assets/img/og/<slug>.png` : en ajoutant un projet, ajoute aussi son image (1200 × 630 px). Les balises de partage (dimensions, texte alternatif) sont écrites par `scripts/build.js` (`buildShareMeta`).
 
@@ -263,3 +265,12 @@ sont pas couverts par cette licence : ils ne peuvent pas être réutilisés.
 
 **Mahudjro Shridara Christopher AHO GLELE**  
 GitHub : [https://github.com/dev-Chris06](https://github.com/dev-Chris06)
+
+## Sélection actuelle
+
+Ordre : Password Manager, Dépenses Perso, Véhicules SaaS, Loady, DIGITECH,
+puis Bénin Tech Labs. Les applications avec une version distribuée précèdent
+le projet métier en développement ; Password Manager reste en tête pour son
+architecture documentée. Le Réconfort est retiré. Fit Home reste personnel et
+Gestion clinique attend des améliorations. DIGITECH n’a pas été modifié lors
+de cette passe. Les dépôts privés ne sont pas exposés dans le portfolio.

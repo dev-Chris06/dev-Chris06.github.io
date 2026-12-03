@@ -5,40 +5,9 @@
 
 const projects = [
   {
-    id: 1,
-    slug: "site-restaurant",
-    order: 6,
-    title: { fr: "Le Réconfort — site de restaurant", en: "Le Réconfort — Restaurant Website" },
-    kind: { fr: "Site vitrine", en: "Showcase website" },
-    description: {
-      fr: "Site vitrine présentant un restaurant de cuisine béninoise, sa carte, ses horaires et ses réservations.",
-      en: "Restaurant website presenting Beninese cuisine, the menu, opening hours, and reservations."
-    },
-    overview: {
-      fr: "Le Réconfort est un projet personnel de démonstration autour d’un restaurant de cuisine béninoise à Paris. La page rassemble les informations qu’un visiteur cherche avant sa venue : découvrir la carte, voir le lieu, connaître les horaires et préparer une réservation.",
-      en: "Le Réconfort is a personal demo project for a Beninese restaurant in Paris. The page brings together the information a visitor needs before coming in: browse the menu, see the venue, check opening hours, and prepare a reservation."
-    },
-    highlights: {
-      fr: ["Carte affichée depuis un fichier de données séparé.", "Galerie, horaires, accès et informations de contact réunis sur une page.", "Formulaire de réservation qui prépare un email avec les informations saisies."],
-      en: ["Menu rendered from a separate data file.", "Gallery, opening hours, directions, and contact details on one page.", "Reservation form that prepares an email with the visitor’s details."]
-    },
-    technical: {
-      fr: "Le site est réalisé en HTML, CSS et JavaScript natif, sans framework ni étape de build. Les données de la carte sont maintenues à part puis injectées dans la page par JavaScript, ce qui permet de modifier le menu sans réécrire sa structure.",
-      en: "The site uses HTML, CSS, and vanilla JavaScript, with no framework or build step. Menu data is kept separately and rendered into the page with JavaScript, so the menu can be updated without rewriting its structure."
-    },
-    note: {
-      fr: "Projet personnel de démonstration : le restaurant et ses coordonnées sont des exemples créés pour ce site. Le formulaire ouvre le logiciel de messagerie du visiteur ; aucune réservation n’est enregistrée automatiquement sur un serveur.",
-      en: "Personal demo project: the restaurant and its details are examples created for this site. The form opens the visitor’s email app; it does not save reservations to a server."
-    },
-    tags: ["HTML", "CSS", "JavaScript"],
-    cover: "restaurant",
-    github: "https://github.com/dev-Chris06/le-reconfort",
-    demo: null
-  },
-  {
     id: 2,
     slug: "site-vitrine",
-    order: 7,
+    order: 6,
     title: { fr: "Bénin Tech Labs — site vitrine", en: "Bénin Tech Labs — Showcase Website" },
     kind: { fr: "Site multipage", en: "Multipage website" },
     description: {
@@ -50,19 +19,20 @@ const projects = [
       en: "BÉNIN TECH LABS is a personal showcase website project for an IT consulting and software development company. It provides separate paths to explore services, projects, and content."
     },
     highlights: {
-      fr: ["Sept pages : Accueil, À propos, Services, Projets, Carrières, Blog et Contact.", "Navigation adaptée au mobile et lien d’accès direct au contenu.", "Bascule de thème clair/sombre mémorisée dans le navigateur.", "Sections de services et de projets avec appels à l’action."],
-      en: ["Seven pages: Home, About, Services, Projects, Careers, Blog, and Contact.", "Mobile navigation and a skip-to-content link.", "Light/dark theme preference saved in the browser.", "Service and project sections with calls to action."]
+      fr: ["Sept pages : Accueil, À propos, Services, Projets, Carrières, Blog et Contact.", "Navigation adaptée au mobile et lien d’accès direct au contenu.", "Bascule de thème clair/sombre mémorisée dans le navigateur.", "Formulaire de démonstration : validation locale des champs, sans envoi ni stockage."],
+      en: ["Seven pages: Home, About, Services, Projects, Careers, Blog, and Contact.", "Mobile navigation and a skip-to-content link.", "Light/dark theme preference saved in the browser.", "Demo contact form with local field validation, no sending or storage."]
     },
     technical: {
-      fr: "Le projet utilise HTML, CSS et JavaScript sans framework. Le thème choisi est conservé dans le stockage local du navigateur. La démo en ligne permet de parcourir les pages du site.",
-      en: "The project uses HTML, CSS, and JavaScript without a framework. The selected theme is stored in the browser’s local storage. The live demo lets visitors browse the site pages."
+      fr: "Le projet utilise HTML, CSS et JavaScript sans framework. Le thème choisi est conservé dans le stockage local du navigateur. Les sept pages ont chacune une URL canonique ; robots.txt et le sitemap utilisent des adresses absolues. GitHub Actions contrôle les fichiers, liens locaux, identifiants et métadonnées à chaque publication.",
+      en: "The project uses HTML, CSS, and JavaScript without a framework. The selected theme is stored in the browser’s local storage. All seven pages have a canonical URL; robots.txt and the sitemap use absolute addresses. GitHub Actions checks files, local links, identifiers, and metadata on each update."
     },
     note: {
-      fr: "Projet personnel de démonstration : le nom de l’entreprise et les contenus servent d’exemples pour ce site.",
-      en: "Personal demo project: the company name and content are examples created for this website."
+      fr: "Projet personnel de démonstration, signalé sur chaque page : entreprise, équipe, réalisations et coordonnées fictives. Le formulaire ne transmet aucune donnée et les offres ne correspondent pas à un recrutement réel.",
+      en: "Personal demo project, clearly marked on every page: the company, team, projects, and contact details are fictional. The form sends no data and the job listings do not represent actual recruitment."
     },
     tags: ["HTML", "CSS", "JavaScript"],
     cover: "company",
+    image: { src: "assets/img/screenshots/benin-tech-labs-logo.svg", alt: { fr: "Logo du site de démonstration Bénin Tech Labs", en: "Logo of the Bénin Tech Labs demo website" } },
     github: "https://github.com/dev-Chris06/site-entreprise",
     demo: "https://dev-Chris06.github.io/site-entreprise/"
   },
@@ -95,13 +65,14 @@ const projects = [
     },
     tags: ["Symfony", "TypeScript", "WebCrypto", "MySQL"],
     cover: "vault",
+    image: { src: "assets/img/screenshots/password-manager-coffre.png", alt: { fr: "Capture réelle du coffre Password Manager avec des données fictives", en: "Actual Password Manager vault screenshot using fictional data" } },
     github: "https://github.com/dev-Chris06/password-manager",
     demo: null
   },
   {
     id: 4,
     slug: "vehicules-saas",
-    order: 2,
+    order: 3,
     title: { fr: "Véhicules SaaS — location et vente", en: "Véhicules SaaS — Rental and Sales Platform" },
     kind: { fr: "Application métier", en: "Business application" },
     description: {
@@ -117,8 +88,8 @@ const projects = [
       en: ["Car and motorbike listings, filters, and availability searches by date.", "Fleet management and vehicle listings with 3 to 10 photos, rates, maintenance, and archiving.", "Bookings with acceptance, rejection, cancellation, expiry, and manual calendar blocks.", "Private documents, departure and return inspections with photos, and PDF contracts.", "Separate owner, manager, and agent permissions, plus customer and administration areas.", "Trial period, restricted access on expiry, manually approved subscriptions, and PDF receipts."]
     },
     technical: {
-      fr: "Le serveur repose sur Symfony 7.4 LTS, Doctrine ORM, PostgreSQL et Twig, avec des styles Tailwind CSS. Des verrous et une contrainte d’exclusion PostgreSQL empêchent les chevauchements entre locations acceptées, locations en cours et blocages. Au 2 décembre 2026, GitHub Actions valide 18 tests PHPUnit et 283 assertions sur PHP 8.4 et PostgreSQL 16, ainsi que 14 scénarios de restauration. Les vérifications couvrent notamment l’isolation entre entreprises, les droits sur les documents, les réservations en conflit et le refus d’une seconde validation du même paiement. La restauration du stockage local remplace exactement les fichiers privés sauvegardés et remet les précédents en place si la restauration transactionnelle de la base échoue. La CI contrôle aussi les dépendances PHP et npm, les templates, le schéma et le CSS compilé.",
-      en: "The server uses Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig, with Tailwind CSS styles. Locks and a PostgreSQL exclusion constraint prevent overlaps between accepted rentals, ongoing rentals, and calendar blocks. As of December 2, 2026, GitHub Actions passes 18 PHPUnit tests and 283 assertions on PHP 8.4 and PostgreSQL 16, plus 14 restore scenarios. Checks cover company isolation, document permissions, conflicting bookings, and rejection of a second approval of the same payment. Local storage restore exactly replaces the backed-up private files and reinstates the previous files if the transactional database restore fails. CI also checks PHP and npm dependencies, templates, the schema, and compiled CSS."
+      fr: "Le serveur repose sur Symfony 7.4 LTS, Doctrine ORM, PostgreSQL et Twig, avec des styles Tailwind CSS. Des verrous et une contrainte d’exclusion PostgreSQL empêchent les chevauchements entre locations acceptées, locations en cours et blocages. Au 3 décembre 2026, GitHub Actions valide 18 tests PHPUnit et 283 assertions sur PHP 8.4 et PostgreSQL 16, ainsi que 14 scénarios de restauration. Les vérifications couvrent notamment l’isolation entre entreprises, les droits sur les documents, les réservations en conflit et le refus d’une seconde validation du même paiement. La restauration du stockage local remplace exactement les fichiers privés sauvegardés et remet les précédents en place si la restauration transactionnelle de la base échoue. La CI contrôle aussi les dépendances PHP et npm, les templates, le schéma et le CSS compilé.",
+      en: "The server uses Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig, with Tailwind CSS styles. Locks and a PostgreSQL exclusion constraint prevent overlaps between accepted rentals, ongoing rentals, and calendar blocks. As of December 3, 2026, GitHub Actions passes 18 PHPUnit tests and 283 assertions on PHP 8.4 and PostgreSQL 16, plus 14 restore scenarios. Checks cover company isolation, document permissions, conflicting bookings, and rejection of a second approval of the same payment. Local storage restore exactly replaces the backed-up private files and reinstates the previous files if the transactional database restore fails. CI also checks PHP and npm dependencies, templates, the schema, and compiled CSS."
     },
     note: {
       fr: "Projet en cours, démarré fin novembre 2026 et présenté avec des données fictives. Aucune démo publique n’est déployée ; le dépôt fournit un parcours d’installation, des comptes de démonstration et le cahier des charges v1.2. La plateforme n’encaisse pas les règlements de location ou de vente et ne vérifie pas automatiquement les paiements mobile money. Des essais dans un navigateur sur téléphone et avec les services externes configurés restent nécessaires avant une mise en service.",
@@ -132,7 +103,7 @@ const projects = [
   {
     id: 7,
     slug: "expense-tracker",
-    order: 3,
+    order: 2,
     title: { fr: "Dépenses Perso — suivi de budget", en: "Dépenses Perso — Budget Tracker" },
     kind: { fr: "Application mobile React Native", en: "React Native mobile app" },
     description: {
@@ -144,12 +115,12 @@ const projects = [
       en: "Dépenses Perso lets users record expenses and income, set budgets, and understand how they change over time. Budget tracking works offline, with no account or server sync: data is stored in SQLite on the phone. Following an initial comparison with Flutter, development focused on the Expo / React Native version. The project is presented using fictional demonstration data."
     },
     highlights: {
-      fr: ["Dépenses et revenus avec catégories personnalisables ; une devise commune, choisie parmi 154 devises.", "Budget mensuel global et par catégorie, seuils visuels à 80 % et 100 %, suggestions basées sur les trois derniers mois.", "Recherche sans distinction de casse ou d’accents, filtres et tri par date ou montant.", "Statistiques mensuelles, répartition par catégorie et graphique sur six mois.", "Opérations récurrentes mensuelles et rappels locaux configurables.", "Sauvegardes JSON, restauration et export CSV ; sauvegarde automatique facultative à l’ouverture ou au retour dans l’app après sept jours.", "Thèmes clair et sombre, barre de navigation arrondie légèrement translucide et bouton d’ajout intégré."],
-      en: ["Expenses and income with customizable categories; one shared currency selected from 154 currencies.", "Overall and per-category monthly budgets, visual thresholds at 80% and 100%, and suggestions based on the previous three months.", "Case- and accent-insensitive search, filters, and sorting by date or amount.", "Monthly statistics, category breakdown, and a six-month chart.", "Monthly recurring transactions and configurable local reminders.", "JSON backups, restore, and CSV export; optional automatic backup when opening or returning to the app after seven days.", "Light and dark themes, a rounded translucent navigation bar, and an integrated add button."]
+      fr: ["Dépenses et revenus avec catégories personnalisables ; une devise commune, choisie parmi 154 devises.", "Budget mensuel global et par catégorie, seuils visuels à 80 % et 100 %, suggestions basées sur les trois derniers mois.", "Recherche sans distinction de casse ou d’accents, filtres et tri par date ou montant.", "Statistiques mensuelles, répartition par catégorie et graphique sur six mois.", "Opérations récurrentes mensuelles et rappels locaux configurables.", "Sauvegardes JSON, restauration et export CSV ; sauvegarde automatique facultative à l’ouverture ou au retour dans l’app après sept jours.", "Thèmes clair et sombre, capsule de navigation en verre inspirée de Loady et bouton d’ajout intégré."],
+      en: ["Expenses and income with customizable categories; one shared currency selected from 154 currencies.", "Overall and per-category monthly budgets, visual thresholds at 80% and 100%, and suggestions based on the previous three months.", "Case- and accent-insensitive search, filters, and sorting by date or amount.", "Monthly statistics, category breakdown, and a six-month chart.", "Monthly recurring transactions and configurable local reminders.", "JSON backups, restore, and CSV export; optional automatic backup when opening or returning to the app after seven days.", "Light and dark themes, a glass navigation capsule inspired by Loady, and an integrated add button."]
     },
     technical: {
-      fr: "L’application utilise Expo SDK 58, React Native et Expo Router, en TypeScript strict. SQLite conserve les données avec des migrations versionnées et une restauration transactionnelle. Au 2 décembre 2026, la CI valide 152 tests Jest dans 11 suites, dont les migrations et la restauration sur une vraie base SQLite en mémoire, ainsi que le typage et le lint. L’audit des dépendances bloque les alertes de niveau modéré ou supérieur. GitHub Actions construit, signe et publie un APK pour chaque tag de version ; un workflow manuel vérifie le démarrage sur des émulateurs Android 7 à 16.",
-      en: "The app uses Expo SDK 58, React Native, and Expo Router, with strict TypeScript. SQLite stores data using versioned migrations and transactional restore. As of December 2, 2026, CI passes 152 Jest tests across 11 suites, including migrations and restore on a real in-memory SQLite database, along with type checking and linting. Dependency auditing blocks moderate or higher alerts. GitHub Actions builds, signs, and publishes an APK for each version tag; a manual workflow checks startup on Android 7 to 16 emulators."
+      fr: "L’application utilise Expo SDK 58, React Native et Expo Router, en TypeScript strict. SQLite conserve les données avec des migrations versionnées et une restauration transactionnelle. Au 3 décembre 2026, la CI valide 152 tests Jest dans 11 suites, dont les migrations et la restauration sur une vraie base SQLite en mémoire, ainsi que le typage et le lint. L’audit des dépendances bloque les alertes de niveau modéré ou supérieur. GitHub Actions construit, signe et publie un APK pour chaque tag de version ; un workflow manuel vérifie le démarrage sur des émulateurs Android 7 à 16.",
+      en: "The app uses Expo SDK 58, React Native, and Expo Router, with strict TypeScript. SQLite stores data using versioned migrations and transactional restore. As of December 3, 2026, CI passes 152 Jest tests across 11 suites, including migrations and restore on a real in-memory SQLite database, along with type checking and linting. Dependency auditing blocks moderate or higher alerts. GitHub Actions builds, signs, and publishes an APK for each version tag; a manual workflow checks startup on Android 7 to 16 emulators."
     },
     note: {
       fr: "L’APK publié se télécharge depuis Releases ; ses notes précisent les changements inclus, qui peuvent différer du code sur main. La recherche de mises à jour contacte GitHub. Les sauvegardes JSON et exports CSV ne sont pas chiffrés. Changer de devise ne convertit pas les montants selon un taux de change. Les opérations sont saisies manuellement, sans connexion bancaire ou Mobile Money.",
@@ -157,6 +128,7 @@ const projects = [
     },
     tags: ["React Native", "Expo", "TypeScript", "SQLite"],
     cover: "budget",
+    image: { src: "assets/img/screenshots/depenses-icone.png", alt: { fr: "Icône originale de l’application Dépenses Perso", en: "Original Dépenses Perso app icon" } },
     github: "https://github.com/dev-Chris06/expense-tracker-expo",
     apkRelease: "https://github.com/dev-Chris06/expense-tracker-expo/releases/latest",
     demo: null
@@ -168,28 +140,31 @@ const projects = [
     title: { fr: "Loady", en: "Loady" },
     kind: { fr: "Application Android et site de présentation", en: "Android app and landing site" },
     description: {
-      fr: "Application Android qui télécharge en local les vidéos publiques de plusieurs plateformes, sans compte ni serveur, et son site de présentation.",
-      en: "Android app that downloads public videos from several platforms to the device, with no account or server, and its landing site."
+      fr: "Application Android développée en équipe pour enregistrer des vidéos publiques sur son téléphone, avec choix du format et historique. J’ai aussi conçu son site de présentation.",
+      en: "A team-built Android app for saving public videos to a phone, with format selection and download history. I also designed its landing site."
     },
     overview: {
-      fr: "Loady est une application Android développée en équipe. Elle télécharge sur le téléphone les vidéos publiques de YouTube, TikTok, Instagram et d’autres plateformes, sans compte, sans serveur Loady et sans synchronisation cloud. Nous développons ensemble l’application et son site de présentation.",
-      en: "Loady is an Android app built by a team. It downloads public videos from YouTube, TikTok, Instagram, and other platforms to the phone, with no account, no Loady server, and no cloud sync. We build the app and its landing site together."
+      fr: "Loady est une application Android développée en équipe. J’ai travaillé sur l’interface et les fonctionnalités de l’application, ainsi que sur la conception et la réalisation de son site. La version 1.17.0 est distribuée en APK sur GitHub. Elle prend en charge TikTok, Instagram, Snapchat, X, Facebook, Pinterest et Threads. Les téléchargements sont enregistrés sur le téléphone, sans compte à créer ni serveur de téléchargement géré par l’équipe.",
+      en: "Loady is an Android app built by a team. I worked on its interface and features, and designed and built the landing site. Version 1.17.0 is distributed as an APK on GitHub. It supports TikTok, Instagram, Snapchat, X, Facebook, Pinterest, and Threads. Downloads are saved on the phone, with no account required or download server operated by the team."
     },
     highlights: {
-      fr: ["Liens de huit plateformes reconnus, par collage ou partage Android.", "Choix du format (MP4, WebM ou MP3) parmi les qualités réellement disponibles.", "Téléchargement en arrière-plan avec notification et nouvelles tentatives en cas de coupure réseau.", "Site de présentation avec thèmes clair et sombre et téléchargement de l’APK."],
-      en: ["Links from eight platforms recognized, by pasting or Android sharing.", "Format choice (MP4, WebM, or MP3) among the qualities actually available.", "Background downloads with a notification and retries if the network drops.", "Landing site with light and dark themes and an APK download."]
+      fr: ["Ajout d’un lien par collage ou partage Android, sur sept plateformes.", "Choix vidéo MP4 ou audio MP3, selon les options disponibles pour le lien.", "Progression, annulation, téléchargement en arrière-plan et historique local.", "Navigation en capsule de verre et thèmes clair et sombre.", "Liens partagés Snapchat corrigés ; les filigranes présents dans la source sont conservés.", "Site Astro avec captures réelles, aide à l’installation et APK 32 et 64 bits."],
+      en: ["Paste a link or share it from Android, across seven supported platforms.", "MP4 video or MP3 audio selection, depending on the options available for the link.", "Progress, cancellation, background downloads, and local history.", "Glass capsule navigation with light and dark themes.", "Fixed Snapchat shared links; watermarks already present in the source are retained.", "Astro site with actual screenshots, installation help, and 32-bit and 64-bit APKs."]
     },
     technical: {
-      fr: "L’application est développée en Flutter, avec du Kotlin côté Android, et s’appuie sur yt-dlp pour extraire les vidéos. Le site de présentation est un site statique Astro avec Tailwind CSS, déployé sur Vercel ; son code est dans un dépôt séparé.",
-      en: "The app is built with Flutter, with Kotlin on the Android side, and relies on yt-dlp to extract videos. The landing site is a static Astro site with Tailwind CSS, deployed on Vercel; its code lives in a separate repository."
+      fr: "Flutter pour l’interface, Kotlin pour l’intégration Android, yt-dlp pour l’extraction et FFmpeg pour le traitement des médias. Les tests Flutter et Kotlin et la compilation des APK sont exécutés sur GitHub Actions. Le site statique Astro et Tailwind CSS est publié sur Vercel dans un dépôt séparé. L’application utilise Firebase Analytics pour des statistiques associées à l’installation et Firebase Cloud Messaging pour les annonces de l’équipe.",
+      en: "Flutter handles the interface, Kotlin the Android integration, yt-dlp extraction, and FFmpeg media processing. Flutter and Kotlin tests and APK builds run on GitHub Actions. The static Astro and Tailwind CSS site is deployed on Vercel from a separate repository. The app uses Firebase Analytics for installation-associated usage statistics and Firebase Cloud Messaging for team announcements."
     },
     note: {
-      fr: "Le dépôt de l’application est hébergé sur le compte d’un membre de l’équipe ; le code du site de présentation est sur github.com/dev-Chris06/loady-site. Seules les vidéos publiques sont prises en charge : les contenus protégés (DRM) sont refusés.",
-      en: "The app repository is hosted on a team member’s account; the landing site code is at github.com/dev-Chris06/loady-site. Only public videos are supported: protected (DRM) content is refused."
+      fr: "Projet d’équipe : le dépôt Android appartient à DazBot13-boopt ; le site est sur dev-Chris06/loady-site. YouTube et Reddit ne sont pas pris en charge. La disponibilité dépend du lien et de la plateforme ; les contenus privés ou protégés ne sont pas proposés. La publication sur un store reste une étape ultérieure.",
+      en: "Team project: DazBot13-boopt hosts the Android repository; the site is in dev-Chris06/loady-site. YouTube and Reddit are not supported. Availability depends on the link and platform; private or protected content is not offered. Store publication remains a later step."
     },
     tags: ["Flutter", "Kotlin", "Astro", "Tailwind CSS"],
     cover: "mobile",
+    image: { src: "assets/img/screenshots/loady-accueil.jpg", alt: { fr: "Accueil réel de Loady 1.17.0 en thème sombre", en: "Actual Loady 1.17.0 home screen in dark mode" }, mobile: true },
+    screenshots: [{ src: "assets/img/screenshots/loady-reglages.jpg", alt: { fr: "Réglages de Loady 1.17.0 en thème clair", en: "Loady 1.17.0 settings in light mode" }, mobile: true }],
     github: "https://github.com/DazBot13-boopt/dazdownloader",
+    apkRelease: "https://github.com/DazBot13-boopt/dazdownloader/releases/latest",
     demo: "https://loady-site.vercel.app"
   },
   {

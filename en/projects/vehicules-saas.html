@@ -112,9 +112,11 @@
           <p id="project-long-desc">Véhicules SaaS is a business application under development for companies in Cotonou and Abomey-Calavi. Each business has its own fleet, calendar, and team with separate permissions. It lists cars and motorbikes, receives rental or purchase requests, and manages rentals with vehicle inspections and PDF contracts. Customers and businesses settle directly with each other. Platform subscriptions are paid separately by mobile money; an administrator manually checks the transaction reference before activating the paid period.</p>
         </div>
         <figure class="project-main-image">
-          <div id="project-detail-cover" class="project-cover project-detail-cover project-cover--agency" style="view-transition-name: cover-vehicules-saas" aria-hidden="true"><span class="cover-label">Business application</span><span class="cover-title">Véhicules SaaS — Rental and Sales Platform</span></div>
+          <div class="project-cover project-cover--agency project-detail-cover" style="view-transition-name: cover-vehicules-saas" aria-hidden="true"><span class="cover-label">Business application</span><span class="cover-title">Véhicules SaaS — Rental and Sales Platform</span></div>
         </figure>
       </section>
+
+
 
       <div class="project-detail-grid">
         <section class="project-detail-card" aria-labelledby="project-highlights-title">
@@ -123,7 +125,7 @@
         </section>
         <section class="project-detail-card" aria-labelledby="project-technical-title">
           <h2 id="project-technical-title">Technical implementation</h2>
-          <p id="project-technical">The server uses Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig, with Tailwind CSS styles. Locks and a PostgreSQL exclusion constraint prevent overlaps between accepted rentals, ongoing rentals, and calendar blocks. As of December 2, 2026, GitHub Actions passes 18 PHPUnit tests and 283 assertions on PHP 8.4 and PostgreSQL 16, plus 14 restore scenarios. Checks cover company isolation, document permissions, conflicting bookings, and rejection of a second approval of the same payment. Local storage restore exactly replaces the backed-up private files and reinstates the previous files if the transactional database restore fails. CI also checks PHP and npm dependencies, templates, the schema, and compiled CSS.</p>
+          <p id="project-technical">The server uses Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig, with Tailwind CSS styles. Locks and a PostgreSQL exclusion constraint prevent overlaps between accepted rentals, ongoing rentals, and calendar blocks. As of December 3, 2026, GitHub Actions passes 18 PHPUnit tests and 283 assertions on PHP 8.4 and PostgreSQL 16, plus 14 restore scenarios. Checks cover company isolation, document permissions, conflicting bookings, and rejection of a second approval of the same payment. Local storage restore exactly replaces the backed-up private files and reinstates the previous files if the transactional database restore fails. CI also checks PHP and npm dependencies, templates, the schema, and compiled CSS.</p>
         </section>
       </div>
 
