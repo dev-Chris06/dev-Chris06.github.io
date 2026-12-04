@@ -21,7 +21,6 @@
 
   /* Entrée du hero, sans attendre le JavaScript : 400 ms par élément, tout est en place en 600 ms
      (NN/g recommande 100 à 400 ms ; web.dev déconseille de masquer le contenu principal jusqu'au script). */
-  .hero-status,
   .hero-title,
   .hero-role,
   .hero-description,
@@ -37,22 +36,8 @@
   .hero-actions { animation-delay: 160ms; }
   .hero-socials { animation-delay: 200ms; }
 
-  /* Le point du badge pulse (un halo qui s'agrandit et s'efface), le cercle en pointillés tourne,
-     les étiquettes flottent. Ces boucles sont mises en pause quand le hero sort de l'écran (main.js). */
-  .hero-status {
-    position: relative;
-  }
-  .hero-status::after {
-    position: absolute;
-    top: calc(50% - .275rem);
-    left: .65rem;
-    width: .55rem;
-    height: .55rem;
-    border-radius: 50%;
-    background: var(--available);
-    content: "";
-    animation: status-ping 2.2s ease-out infinite;
-  }
+  /* Le cercle en pointillés tourne et les étiquettes flottent.
+     Ces boucles sont mises en pause quand le hero sort de l’écran (main.js). */
   .hero-avatar::after {
     animation: avatar-spin 40s linear infinite;
   }
@@ -62,7 +47,6 @@
   .hero-chip--auto { animation-delay: -2s; }
   .hero-chip--mobile { animation-delay: -4s; }
 
-  .hero-section.is-paused .hero-status::after,
   .hero-section.is-paused .hero-avatar::after,
   .hero-section.is-paused .hero-chip {
     animation-play-state: paused;
@@ -155,11 +139,6 @@
 @keyframes beam-y {
   from { transform: translateY(-200px); }
   to { transform: translateY(100vh); }
-}
-
-@keyframes status-ping {
-  from { opacity: .6; transform: scale(1); }
-  70%, to { opacity: 0; transform: scale(2.8); }
 }
 
 @keyframes avatar-spin {

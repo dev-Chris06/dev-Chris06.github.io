@@ -71,7 +71,7 @@
               <li><a class="nav-link" href="../index.html#projects">Projects</a></li>
               <li><a class="nav-link" href="../index.html#skills">Skills</a></li>
               <li><a class="nav-link" href="../index.html#journey">Background</a></li>
-              <li><a class="nav-link" href="../index.html#services">Services</a></li>
+              <li><a class="nav-link" href="../index.html#services">How I can help</a></li>
               <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
             </ul>
             <div class="lang-switch" role="group" aria-label="Language selector">
@@ -108,8 +108,10 @@
 
       <section class="project-overview-layout" aria-labelledby="project-summary-title">
         <div class="prose">
+          <h2 id="project-role-title">My role</h2>
+          <p id="project-role">Development of the platform and its business features.</p>
           <h2 id="project-summary-title">Overview</h2>
-          <p id="project-long-desc">Véhicules SaaS is a business application under development for companies in Cotonou and Abomey-Calavi. Each business has its own fleet, calendar, and team with separate permissions. It lists cars and motorbikes, receives rental or purchase requests, and manages rentals with vehicle inspections and PDF contracts. Customers and businesses settle directly with each other. Platform subscriptions are paid separately by mobile money; an administrator manually checks the transaction reference before activating the paid period.</p>
+          <p id="project-long-desc">This project aims to bring together fleet management, bookings, and documents for vehicle rental and sales businesses in Cotonou and Abomey-Calavi. Development includes company isolation, team permissions, and availability management.</p>
         </div>
         <figure class="project-main-image">
           <div class="project-cover project-cover--agency project-detail-cover" style="view-transition-name: cover-vehicules-saas" aria-hidden="true"><span class="cover-label">Business application</span><span class="cover-title">Véhicules SaaS — Rental and Sales Platform</span></div>
@@ -124,14 +126,14 @@
           <ul id="project-highlights" class="project-highlights"><li>Car and motorbike listings, filters, and availability searches by date.</li><li>Fleet management and vehicle listings with 3 to 10 photos, rates, maintenance, and archiving.</li><li>Bookings with acceptance, rejection, cancellation, expiry, and manual calendar blocks.</li><li>Private documents, departure and return inspections with photos, and PDF contracts.</li><li>Separate owner, manager, and agent permissions, plus customer and administration areas.</li><li>Trial period, restricted access on expiry, manually approved subscriptions, and PDF receipts.</li></ul>
         </section>
         <section class="project-detail-card" aria-labelledby="project-technical-title">
-          <h2 id="project-technical-title">Technical implementation</h2>
-          <p id="project-technical">The server uses Symfony 7.4 LTS, Doctrine ORM, PostgreSQL, and Twig, with Tailwind CSS styles. Locks and a PostgreSQL exclusion constraint prevent overlaps between accepted rentals, ongoing rentals, and calendar blocks. As of December 3, 2026, GitHub Actions passes 18 PHPUnit tests and 283 assertions on PHP 8.4 and PostgreSQL 16, plus 14 restore scenarios. Checks cover company isolation, document permissions, conflicting bookings, and rejection of a second approval of the same payment. Local storage restore exactly replaces the backed-up private files and reinstates the previous files if the transactional database restore fails. CI also checks PHP and npm dependencies, templates, the schema, and compiled CSS.</p>
+          <h2 id="project-technical-title">Technical choices and implementation</h2>
+          <ul id="project-technical"><li>Symfony, Doctrine, and PostgreSQL for data and business rules; Twig and Tailwind CSS for the interface.</li><li>Checks for overlapping bookings and cross-company access.</li><li>Tests for permissions, bookings, and backups; PDF contract generation.</li></ul>
         </section>
       </div>
 
       <aside id="project-note-wrap" class="project-note" aria-labelledby="project-note-title">
         <h2 id="project-note-title">Good to know</h2>
-        <p id="project-note">Work in progress, started in late November 2026 and presented using fictional data. No public demo is deployed; the repository provides setup instructions, demo accounts, and the v1.2 specification. The platform does not collect rental or sales payments or automatically verify mobile money transactions. Testing in a browser on a phone and with configured external services remains necessary before launch.</p>
+        <p id="project-note">Work in progress: the interface is not ready to present, so no screenshots or public demo are available. Subscription approval is manual; the platform does not collect rental or sales payments.</p>
       </aside>
 
       <a
@@ -152,7 +154,7 @@
             aria-label="CG, back to home"
             >CG</a
           >
-          <p class="footer-tagline">Full-stack web applications and automation for businesses.</p>
+          <p class="footer-tagline">Full-stack development and networking · Web and mobile applications.</p>
         </div>
         <div class="footer-links">
           <h3 class="footer-col-title">Quick links</h3>
@@ -175,7 +177,7 @@
             </li>
             <li>
               <a class="footer-link" href="../index.html#services"
-                >Services</a>
+                >How I can help</a>
             </li>
             <li>
               <a class="footer-link" href="../index.html#contact"

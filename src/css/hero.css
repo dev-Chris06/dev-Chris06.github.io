@@ -1,4 +1,4 @@
-/* Introduction : nom, disponibilité, actions prioritaires et avatar */
+/* Introduction : nom, positionnement, actions prioritaires et avatar */
 
 .hero-section {
   display: flex;
@@ -15,29 +15,6 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
-}
-
-/* Badge de disponibilité, avec un point vert (pulsation dans motion.css). */
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0.35rem 0.8rem 0.35rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--bg-card) 80%, transparent);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.hero-status::before {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--available);
-  content: "";
 }
 
 .hero-title {
@@ -167,7 +144,7 @@
 
 .hero-chip--web { top: 6%; left: -12%; }
 .hero-chip--auto { top: 44%; right: -16%; }
-.hero-chip--mobile { bottom: 2%; left: 2%; }
+.hero-chip--mobile { bottom: 2%; left: 2%; max-width: 100%; white-space: normal; }
 
 @media (max-width: 860px) {
   .hero-content {

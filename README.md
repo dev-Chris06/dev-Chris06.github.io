@@ -195,9 +195,10 @@ Un projet n’est ajouté que s’il a une V1 ou un MVP qui fonctionne : dépôt
   title: { fr: "Mon Nouveau Projet", en: "My New Project" },
   kind: { fr: "Application web", en: "Web application" },
   description: { fr: "Résumé court (carte et métadonnées).", en: "Short summary (card and metadata)." },
+  role: { fr: "Ma contribution au projet.", en: "My contribution to the project." },
   overview: { fr: "Présentation de la fiche.", en: "Detail page overview." },
   highlights: { fr: ["Fonction 1", "Fonction 2"], en: ["Feature 1", "Feature 2"] },
-  technical: { fr: "Choix techniques.", en: "Technical choices." },
+  technical: { fr: ["Choix technique 1", "Choix technique 2"], en: ["Technical choice 1", "Technical choice 2"] },
   note: { fr: "Limites ou contexte (optionnel).", en: "Limits or context (optional)." },
   tags: ["HTML", "CSS"],
   cover: "vault",           // style de couverture : vault | clinic | restaurant | company | mobile | agency | budget (src/css/projects.css)
@@ -272,5 +273,17 @@ Ordre : Password Manager, Dépenses Perso, Véhicules SaaS, Loady, DIGITECH,
 puis Bénin Tech Labs. Les applications avec une version distribuée précèdent
 le projet métier en développement ; Password Manager reste en tête pour son
 architecture documentée. Le Réconfort est retiré. Fit Home reste personnel et
-Gestion clinique attend des améliorations. DIGITECH n’a pas été modifié lors
-de cette passe. Les dépôts privés ne sont pas exposés dans le portfolio.
+Gestion clinique attend des améliorations. DIGITECH reste un projet tutoré ;
+les mises à jour de sa fiche ne modifient pas son site source. Les dépôts privés
+ne sont pas exposés dans le portfolio.
+
+## Présentation du profil
+
+Le positionnement reste « Développeur full stack & réseaux ». Le hero ne comporte
+pas de badge de disponibilité ; ses technologies mobiles sont React Native, Expo
+et Flutter. La liste des compétences et les descriptions des cartes projets sont
+conservées. Les fiches présentent le rôle, la présentation, les fonctionnalités,
+les choix techniques sous forme de liste et les limites. La section des
+contributions possibles couvre les sites, les applications web et logiciels
+métier, Android, le déploiement et la maintenance. Le contact est ouvert aux
+prestations, collaborations, opportunités et questions sur les réalisations.

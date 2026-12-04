@@ -80,6 +80,8 @@
 
       <section class="project-overview-layout" aria-labelledby="project-summary-title">
         <div class="prose">
+          <h2 id="project-role-title">{{t:detail.role}}</h2>
+          <p id="project-role">{{role}}</p>
           <h2 id="project-summary-title">{{t:detail.overview}}</h2>
           <p id="project-long-desc">{{overview}}</p>
         </div>
@@ -97,7 +99,7 @@
         </section>
         <section class="project-detail-card" aria-labelledby="project-technical-title">
           <h2 id="project-technical-title">{{t:detail.technical}}</h2>
-          <p id="project-technical">{{technical}}</p>
+          <ul id="project-technical">{{html:technical}}</ul>
         </section>
       </div>
 

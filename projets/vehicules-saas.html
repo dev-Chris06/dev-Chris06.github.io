@@ -71,7 +71,7 @@
               <li><a class="nav-link" href="../index.html#projects">Projets</a></li>
               <li><a class="nav-link" href="../index.html#skills">Compétences</a></li>
               <li><a class="nav-link" href="../index.html#journey">Parcours</a></li>
-              <li><a class="nav-link" href="../index.html#services">Services</a></li>
+              <li><a class="nav-link" href="../index.html#services">Contributions possibles</a></li>
               <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
             </ul>
             <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
@@ -108,8 +108,10 @@
 
       <section class="project-overview-layout" aria-labelledby="project-summary-title">
         <div class="prose">
+          <h2 id="project-role-title">Mon rôle</h2>
+          <p id="project-role">Développement de la plateforme et de ses fonctions métier.</p>
           <h2 id="project-summary-title">Présentation</h2>
-          <p id="project-long-desc">Véhicules SaaS est une application métier en cours de développement pour les entreprises de Cotonou et d’Abomey-Calavi. Chaque entreprise dispose d’un parc, d’un calendrier et d’une équipe avec des droits distincts. Elle publie ses voitures et motos, reçoit des demandes de réservation ou d’achat et suit les locations avec états des lieux et contrat PDF. Les clients et les entreprises règlent directement entre eux. L’abonnement à la plateforme est payé séparément par mobile money ; l’administrateur vérifie manuellement la référence avant d’activer la période payée.</p>
+          <p id="project-long-desc">Ce projet vise à centraliser le parc, les réservations et les documents des entreprises de location et de vente de véhicules à Cotonou et Abomey-Calavi. Le développement porte notamment sur la séparation des entreprises, les droits des équipes et la gestion des disponibilités.</p>
         </div>
         <figure class="project-main-image">
           <div class="project-cover project-cover--agency project-detail-cover" style="view-transition-name: cover-vehicules-saas" aria-hidden="true"><span class="cover-label">Application métier</span><span class="cover-title">Véhicules SaaS — location et vente</span></div>
@@ -124,14 +126,14 @@
           <ul id="project-highlights" class="project-highlights"><li>Catalogue de voitures et motos, filtres et recherche de disponibilité par dates.</li><li>Gestion du parc et publication d’un véhicule avec 3 à 10 photos, tarifs, maintenance et archivage.</li><li>Réservations avec acceptation, refus, annulation, expiration et blocages manuels du calendrier.</li><li>Documents privés, états des lieux de départ et de retour avec photos, et contrat PDF.</li><li>Droits distincts pour le propriétaire, le gestionnaire et l’agent ; espace client et administration.</li><li>Essai, accès restreint à expiration, abonnement validé manuellement et reçu PDF.</li></ul>
         </section>
         <section class="project-detail-card" aria-labelledby="project-technical-title">
-          <h2 id="project-technical-title">Réalisation technique</h2>
-          <p id="project-technical">Le serveur repose sur Symfony 7.4 LTS, Doctrine ORM, PostgreSQL et Twig, avec des styles Tailwind CSS. Des verrous et une contrainte d’exclusion PostgreSQL empêchent les chevauchements entre locations acceptées, locations en cours et blocages. Au 3 décembre 2026, GitHub Actions valide 18 tests PHPUnit et 283 assertions sur PHP 8.4 et PostgreSQL 16, ainsi que 14 scénarios de restauration. Les vérifications couvrent notamment l’isolation entre entreprises, les droits sur les documents, les réservations en conflit et le refus d’une seconde validation du même paiement. La restauration du stockage local remplace exactement les fichiers privés sauvegardés et remet les précédents en place si la restauration transactionnelle de la base échoue. La CI contrôle aussi les dépendances PHP et npm, les templates, le schéma et le CSS compilé.</p>
+          <h2 id="project-technical-title">Choix et réalisation</h2>
+          <ul id="project-technical"><li>Symfony, Doctrine et PostgreSQL pour les données et les règles métier ; Twig et Tailwind CSS pour l’interface.</li><li>Contrôle des chevauchements de réservations et des accès entre entreprises.</li><li>Tests des permissions, des réservations et des sauvegardes ; génération de contrats PDF.</li></ul>
         </section>
       </div>
 
       <aside id="project-note-wrap" class="project-note" aria-labelledby="project-note-title">
         <h2 id="project-note-title">À savoir</h2>
-        <p id="project-note">Projet en cours, démarré fin novembre 2026 et présenté avec des données fictives. Aucune démo publique n’est déployée ; le dépôt fournit un parcours d’installation, des comptes de démonstration et le cahier des charges v1.2. La plateforme n’encaisse pas les règlements de location ou de vente et ne vérifie pas automatiquement les paiements mobile money. Des essais dans un navigateur sur téléphone et avec les services externes configurés restent nécessaires avant une mise en service.</p>
+        <p id="project-note">Projet en cours : l’interface n’est pas encore prête à être présentée, donc aucune capture ni démo publique. La validation des abonnements est manuelle ; la plateforme n’encaisse pas les règlements de location ou de vente.</p>
       </aside>
 
       <a
@@ -152,7 +154,7 @@
             aria-label="CG, retour à l’accueil"
             >CG</a
           >
-          <p class="footer-tagline">Applications web full stack &amp; automatisation pour les entreprises.</p>
+          <p class="footer-tagline">Développement full stack et réseaux · Applications web et mobiles.</p>
         </div>
         <div class="footer-links">
           <h3 class="footer-col-title">Liens rapides</h3>
@@ -175,7 +177,7 @@
             </li>
             <li>
               <a class="footer-link" href="../index.html#services"
-                >Services</a>
+                >Contributions possibles</a>
             </li>
             <li>
               <a class="footer-link" href="../index.html#contact"
