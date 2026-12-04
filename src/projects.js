@@ -128,7 +128,13 @@ const projects = [
     },
     tags: ["React Native", "Expo", "TypeScript", "SQLite"],
     cover: "budget",
-    image: { src: "assets/img/screenshots/depenses-icone.png", alt: { fr: "Icône originale de l’application Dépenses Perso", en: "Original Dépenses Perso app icon" } },
+    image: { src: "assets/img/screenshots/depenses-accueil-sombre.webp", alt: { fr: "Tableau de bord réel de Dépenses Perso en thème sombre : solde, revenus, dépenses et progression des budgets", en: "Actual Dépenses Perso dashboard in dark mode: balance, income, expenses, and budget progress" }, mobile: true },
+    screenshots: [
+      { src: "assets/img/screenshots/depenses-operations-clair.webp", alt: { fr: "Historique des opérations de novembre dans Dépenses Perso, avec recherche, filtres et montants regroupés par jour", en: "November transaction history in Dépenses Perso, with search, filters, and amounts grouped by day" }, caption: { fr: "Retrouver ses opérations : recherche, filtres et historique par jour.", en: "Find transactions with search, filters, and a daily history." }, mobile: true },
+      { src: "assets/img/screenshots/depenses-statistiques-clair.webp", alt: { fr: "Statistiques de Dépenses Perso en thème clair : bilan mensuel, répartition par catégorie et graphique sur six mois", en: "Dépenses Perso statistics in light mode: monthly summary, category breakdown, and a six-month chart" }, caption: { fr: "Comprendre ses dépenses : bilan mensuel, catégories et évolution sur six mois.", en: "Understand spending with monthly totals, categories, and six-month trends." }, mobile: true },
+      { src: "assets/img/screenshots/depenses-ajout-depense-clair.webp", alt: { fr: "Saisie d’une dépense de 5 000 F dans Dépenses Perso, catégorie Communication sélectionnée et pavé numérique intégré", en: "Entering a 5,000 F expense in Dépenses Perso, with Communication selected and a built-in numeric keypad" }, caption: { fr: "Saisir une dépense : montant, catégorie et date sur un même écran.", en: "Record an expense with the amount, category, and date on one screen." }, mobile: true },
+      { src: "assets/img/screenshots/depenses-revenu-recurrent-clair.webp", alt: { fr: "Saisie d’un salaire de 200 000 F dans Dépenses Perso avec répétition mensuelle activée", en: "Entering a 200,000 F salary in Dépenses Perso with monthly recurrence enabled" }, caption: { fr: "Préparer un revenu récurrent avec la répétition mensuelle.", en: "Set up recurring income with monthly repetition." }, mobile: true }
+    ],
     github: "https://github.com/dev-Chris06/expense-tracker-expo",
     apkRelease: "https://github.com/dev-Chris06/expense-tracker-expo/releases/latest",
     demo: null

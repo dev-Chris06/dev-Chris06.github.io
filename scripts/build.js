@@ -224,7 +224,12 @@ function captureImage(page, image) {
 
 function captureGallery(page, project) {
   if (!project.screenshots?.length) return "";
-  return `<section class="project-captures" aria-labelledby="captures-title"><h2 id="captures-title">${escapeHtml(t(page.lang, "detail.captures"))}</h2><div class="project-capture-grid">${project.screenshots.map((image) => `<a class="project-extra-capture${image.mobile ? " screenshot-mobile" : ""}" href="${escapeHtml(relativeLink(page.path, image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${captureImage(page, image)}</a>`).join("")}</div></section>`;
+  return `<section class="project-captures" aria-labelledby="captures-title"><h2 id="captures-title">${escapeHtml(t(page.lang, "detail.captures"))}</h2><div class="project-capture-grid">${project.screenshots.map((image) => {
+    const link = `<a class="project-extra-capture${image.mobile ? " screenshot-mobile" : ""}" href="${escapeHtml(relativeLink(page.path, image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${captureImage(page, image)}</a>`;
+    if (!image.caption) return link;
+    if (!image.caption.fr || !image.caption.en) throw new Error(`Légende FR/EN manquante : ${image.src}`);
+    return `<figure class="project-capture-figure">${link}<figcaption>${escapeHtml(image.caption[page.lang])}</figcaption></figure>`;
+  }).join("")}</div></section>`;
 }
 
 function buildProjectCards(page) {

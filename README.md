@@ -120,9 +120,9 @@ git push origin main
 
 ### Visuels des projets
 
-Les cartes de Password Manager et Loady utilisent des captures réelles, avec des textes alternatifs en français et en anglais. Dépenses Perso utilise son icône originale et Bénin Tech Labs son logo. Les autres projets gardent une couverture typographique explicite. Aucune image générique n’est présentée comme une capture d’application.
+Les cartes de Password Manager, Dépenses Perso et Loady utilisent des captures réelles, avec des textes alternatifs en français et en anglais. Dépenses Perso présente son tableau de bord sombre et quatre captures complémentaires légendées : historique, statistiques, saisie d’une dépense et revenu récurrent. Bénin Tech Labs utilise son logo. Véhicules SaaS conserve sa couverture typographique en attendant que son interface soit prête. Aucune image générique n’est présentée comme une capture d’application.
 
-Les champs optionnels `image` et `screenshots` de `src/projects.js` acceptent `src`, `alt: { fr, en }` et `mobile: true` pour une capture de téléphone. Les fichiers sont placés dans `assets/img/screenshots/`. La génération vérifie leur présence ; les captures des fiches peuvent être ouvertes en taille réelle.
+Les champs optionnels `image` et `screenshots` de `src/projects.js` acceptent `src`, `alt: { fr, en }` et `mobile: true` pour une capture de téléphone. Les captures complémentaires acceptent aussi `caption: { fr, en }` pour une légende visible sous l’image. Les fichiers sont placés dans `assets/img/screenshots/`. La génération vérifie leur présence et les traductions ; les captures des fiches peuvent être ouvertes en taille réelle.
 
 > `assets/img/og-image.png` (français) et `assets/img/og-image-en.png` (anglais) servent d'image de partage social (Open Graph / X) sur l'accueil et la page confidentialité. Chaque page projet utilise sa propre image, `assets/img/og/<slug>.png` : en ajoutant un projet, ajoute aussi son image (1200 × 630 px). Les balises de partage (dimensions, texte alternatif) sont écrites par `scripts/build.js` (`buildShareMeta`).
 
