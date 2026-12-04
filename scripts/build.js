@@ -212,7 +212,12 @@ function projectVisual(page, project, detail = false) {
     return `<div class="${classes}" style="view-transition-name: cover-${escapeHtml(project.slug)}" aria-hidden="true"><span class="cover-label">${kind}</span><span class="cover-title">${title}</span></div>`;
   }
   const image = captureImage(page, project.image);
-  return `<div class="${classes} has-screenshot${project.image.mobile ? " screenshot-mobile" : ""}" style="view-transition-name: cover-${escapeHtml(project.slug)}">${detail ? `<a href="${escapeHtml(relativeLink(page.path, project.image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${image}</a>` : image}</div>`;
+  if (!detail && project.image.mobile) {
+    const previewTitle = escapeHtml(localized(project, "title", page.lang).split(" — ")[0]);
+    return `<div class="${classes} has-screenshot mobile-project-preview" style="view-transition-name: cover-${escapeHtml(project.slug)}">${image}<div class="project-preview-copy"><span class="project-preview-kind">${kind}</span><strong>${previewTitle}</strong><p>${escapeHtml(localized(project, "preview", page.lang))}</p></div></div>`;
+  }
+  const imageClass = project.image.logo ? " logo-project-preview" : "";
+  return `<div class="${classes} has-screenshot${imageClass}${project.image.mobile ? " screenshot-mobile" : ""}" style="view-transition-name: cover-${escapeHtml(project.slug)}">${detail ? `<a href="${escapeHtml(relativeLink(page.path, project.image.src))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t(page.lang, "detail.viewCapture"))}">${image}</a>` : image}</div>`;
 }
 
 function captureImage(page, image) {
@@ -287,38 +292,34 @@ function buildEducation(lang) {
     .join("\n");
 }
 
-function buildCertifications(page) {
+function buildCertifications(page, { gallery = false, pending = false } = {}) {
   const { lang } = page;
-  return journey.certifications
+  return journey.certifications.filter((cert) => Boolean(cert.inProgress) === pending)
     .map((cert) => {
       const title = escapeHtml(journeyText(cert.title, "title", lang));
       const issuer = escapeHtml(journeyText(cert.issuer, "issuer", lang));
-      if (cert.inProgress) {
-        return `                <li class="certification-card is-current">
-                  <span class="certification-badge certification-badge--pending" aria-hidden="true"></span>
-                  <div class="certification-body">
-                    <p class="certification-title" lang="en">${title}</p>
-                    <p class="certification-meta">${issuer} · ${escapeHtml(t(lang, "journey.inProgress"))}</p>
-                  </div>
-                </li>`;
+      if (pending) {
+        return `<li class="certification-pending"><p class="certification-title" lang="en">${title}</p><p class="certification-meta">${issuer} · ${escapeHtml(t(lang, "journey.inProgress"))}</p></li>`;
       }
-      if (!cert.issued || !cert.url || !cert.image) {
-        throw new Error(`Certification "${cert.title}" : issued, url et image sont obligatoires (src/journey.js)`);
+      if (!cert.issued || !cert.url || !cert.image || !fs.existsSync(path.join(ROOT, "assets/img/badges", cert.image))) {
+        throw new Error(`Badge "${cert.title}" : date, URL et image existante obligatoires (src/journey.js)`);
       }
-      if (!fs.existsSync(path.join(ROOT, "assets/img/badges", cert.image))) {
-        throw new Error(`Image de badge introuvable : assets/img/badges/${cert.image}`);
-      }
-      // Le badge est décoratif : le titre et le lien de vérification disent déjà tout.
-      return `                <li class="certification-card">
-                  <img class="certification-badge" src="${page.root}assets/img/badges/${escapeHtml(cert.image)}" alt="" width="72" height="72" loading="lazy" decoding="async">
-                  <div class="certification-body">
-                    <p class="certification-title" lang="en">${title}</p>
-                    <p class="certification-meta">${issuer} · <time datetime="${cert.issued}">${escapeHtml(formatMonth(cert.issued, lang))}</time></p>
-                    <a class="certification-link" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener">${escapeHtml(t(lang, "journey.verify"))}<span class="visually-hidden"> : ${title}</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </li>`;
-    })
-    .join("\n");
+      const src = escapeHtml(relativeLink(page.path, `assets/img/badges/${cert.image}`));
+      const image = `<img class="certification-badge" src="${src}" alt="" width="192" height="192" loading="lazy" decoding="async">`;
+      const preview = gallery
+        ? `<a class="credential-preview" href="${src}" data-credential-preview data-title="${title}" aria-label="${escapeHtml(t(lang, "certifications.enlarge"))} : ${title}">${image}<span>${escapeHtml(t(lang, "certifications.enlarge"))}</span></a>`
+        : image;
+      const heading = gallery ? `<h3 class="certification-title" lang="en">${title}</h3>` : `<p class="certification-title" lang="en">${title}</p>`;
+      const type = gallery ? `<p class="credential-type">${escapeHtml(t(lang, "certifications.courseBadge"))} · ${escapeHtml(t(lang, "certifications.network"))}</p>` : "";
+      return `<li class="certification-card${gallery ? " credential-card" : ""}" data-domain="network" data-document-type="badge">${preview}<div class="certification-body">${type}${heading}<p class="certification-meta">${issuer} · <time datetime="${cert.issued}">${escapeHtml(formatMonth(cert.issued, lang))}</time></p><a class="certification-link" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener">${escapeHtml(t(lang, "journey.verify"))}<span class="visually-hidden"> : ${title}</span></a></div></li>`;
+    }).join("\n");
+}
+
+function certificationVars(page) {
+  return {
+    earnedCredentials: buildCertifications(page, { gallery: true }),
+    pendingCredentials: buildCertifications(page, { pending: true }),
+  };
 }
 
 function commonVars(page, templateName) {
@@ -329,6 +330,7 @@ function commonVars(page, templateName) {
     url: publicUrl(page.path),
     root: rootPrefix(page.path),
     home: relativeLink(page.path, `${LANGS[lang].prefix}index.html`),
+    certificationsHref: relativeLink(page.path, `${LANGS[lang].prefix}certifications.html`),
     privacyHref: relativeLink(page.path, `${LANGS[lang].prefix}${LANGS[lang].privacy}`),
     generatedNotice: `<!-- Page générée par scripts/build.js depuis src/templates/${templateName} — ne pas modifier à la main -->`,
     alternateLinks: buildAlternateLinks(page),
@@ -363,7 +365,8 @@ function homeVars(page) {
   return {
     projectCards: buildProjectCards(page),
     education: buildEducation(page.lang),
-    certifications: buildCertifications({ lang: page.lang, root: rootPrefix(page.path) }),
+    certifications: buildCertifications(page),
+    pendingCertifications: buildCertifications(page, { pending: true }),
     jsonLd: `<script type="application/ld+json">\n${scriptJson(jsonLd)}\n    </script>`,
   };
 }
@@ -406,6 +409,7 @@ function listPages() {
     }
   };
   addPage("index.html", { fr: "index.html", en: "en/index.html" }, homeVars);
+  addPage("certifications.html", { fr: "certifications.html", en: "en/certifications.html" }, certificationVars);
   addPage("privacy.html", { fr: LANGS.fr.privacy, en: `en/${LANGS.en.privacy}` });
   for (const project of projects) {
     addPage(

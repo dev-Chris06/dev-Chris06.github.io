@@ -33,7 +33,7 @@ class Page(HTMLParser):
             assert "alt" in attrs, (self.path, "missing image alt")
 
 
-paths = [ROOT / name for name in ("index.html", "confidentialite.html", "404.html")]
+paths = [ROOT / name for name in ("index.html", "confidentialite.html", "certifications.html", "404.html")]
 paths += list((ROOT / "projets").glob("*.html")) + list((ROOT / "en").rglob("*.html"))
 pages = {}
 for path in paths:

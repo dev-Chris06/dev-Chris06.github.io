@@ -129,10 +129,10 @@ function initBackToTop() {
  */
 function initBeams() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // k : numéro de la ligne de grille suivie, d : durée de la traversée, delay : départ décalé.
+  // Position relative à la fenêtre, alignée sur la grille de 64 px.
   const beams = [
-    ["h", 3, 10, 0], ["h", 10, 13, -6],
-    ["v", 5, 11, -3], ["v", 16, 14, -9],
+    ["h", .2, 10, 0], ["h", .5, 13, -6], ["h", .8, 12, -4],
+    ["v", .18, 11, -3], ["v", .55, 14, -9], ["v", .85, 15, -7],
   ];
   const layer = document.createElement("div");
   layer.className = "site-beams";
@@ -140,11 +140,20 @@ function initBeams() {
   beams.forEach(([axis, k, duration, delay]) => {
     const beam = document.createElement("span");
     beam.className = `beam-${axis}`;
-    beam.style.setProperty("--k", k);
+    beam.dataset.position = k;
+    beam.dataset.axis = axis;
     beam.style.setProperty("--d", `${duration}s`);
     beam.style.setProperty("--delay", `${delay}s`);
     layer.append(beam);
   });
+  const placeBeams = () => {
+    layer.querySelectorAll("span").forEach((beam) => {
+      const extent = beam.dataset.axis === "h" ? window.innerHeight : window.innerWidth;
+      beam.style.setProperty("--k", Math.max(1, Math.round(extent * Number(beam.dataset.position) / 64)));
+    });
+  };
+  placeBeams();
+  window.addEventListener("resize", placeBeams, { passive: true });
   document.body.prepend(layer);
 }
 
@@ -154,6 +163,7 @@ function initHeroPause() {
   if (!hero || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([entry]) => {
     hero.classList.toggle("is-paused", !entry.isIntersecting);
+    document.querySelector(".site-beams")?.classList.toggle("is-paused", !entry.isIntersecting);
   }).observe(hero);
 }
 

@@ -74,3 +74,38 @@
 .project-extra-capture { display: block; height: 380px; padding: .75rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--bg-secondary); }
 .project-capture-figure { margin: 0; min-width: 0; }
 .project-capture-figure figcaption { margin-top: .75rem; color: var(--text-muted); font-size: .95rem; line-height: 1.6; }
+
+/* Selected card previews: wide web captures, composed mobile views and padded logos. */
+.project-card .project-cover { min-height: clamp(15rem, 30svh, 18rem); }
+.project-card .has-screenshot:not(.mobile-project-preview):not(.logo-project-preview) .project-capture {
+  object-fit: cover;
+  object-position: top center;
+}
+.project-card .project-cover.mobile-project-preview {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  height: clamp(15rem, 30svh, 18rem);
+  padding: 1.2rem;
+  color: #edf3ff;
+  background: linear-gradient(135deg, #10223d, #213e67);
+}
+.project-card .mobile-project-preview > .project-capture {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: .4rem;
+  filter: drop-shadow(0 10px 15px #0005);
+}
+.project-preview-copy { min-width: 0; }
+.project-preview-kind { display: block; color: #c3d7f4; font-size: .75rem; line-height: 1.5; }
+.project-preview-copy strong { display: block; margin: .65rem 0; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.2; }
+.project-preview-copy p { margin: 0; color: #dfebfd; font-size: .92rem; line-height: 1.6; }
+.logo-project-preview .project-capture { padding: 1.5rem; object-fit: contain; }
+@media (max-width: 380px) {
+  .project-card .project-cover.mobile-project-preview { gap: .8rem; padding: .9rem; }
+  .project-preview-copy p { font-size: .85rem; }
+}

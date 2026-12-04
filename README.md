@@ -287,3 +287,25 @@ les choix techniques sous forme de liste et les limites. La section des
 contributions possibles couvre les sites, les applications web et logiciels
 métier, Android, le déploiement et la maintenance. Le contact est ouvert aux
 prestations, collaborations, opportunités et questions sur les réalisations.
+
+## Aperçus et justificatifs
+
+Les cartes utilisent un cadrage large pour les captures web et une composition
+avec écran vertical et court contexte pour les applications mobiles (champ
+`preview: { fr, en }` de `src/projects.js`). Les logos utilisent `image.logo: true`.
+Les fiches conservent les images complètes ; les originaux ne sont pas recadrés.
+
+La licence reste regroupée sur 2024–2027 dans `src/journey.js`. La sélection de
+badges obtenus sur l’accueil et les pages `/certifications.html` et
+`/en/certifications.html` utilisent la même liste `certifications`. Les formations
+en cours sont rendues séparément. Les nouveaux badges obtenus exigent une date,
+un lien de vérification et une image existante. Les documents actuellement
+affichés sont des badges de cours Cisco, pas une certification CCNA complète.
+
+`js/certifications.js` filtre les badges et agrandit les images dans un dialogue
+natif. Sans JavaScript ou sans prise en charge du dialogue, les liens ouvrent
+toujours les images originales. Le bouton Fermer, Échap et un clic sur le fond
+ferment le dialogue. Aucun document personnel supplémentaire ni PDF n’est ajouté.
+
+Vérification : `node scripts/build.js`, `python3 scripts/check-site.py`, puis
+`node scripts/check-certifications.cjs`. La CI exécute ces contrôles.

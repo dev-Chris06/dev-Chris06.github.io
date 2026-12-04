@@ -240,6 +240,11 @@
               <ul class="certification-list" aria-labelledby="journey-certifications">
 {{html:certifications}}
               </ul>
+              <div class="journey-pending">
+                <h4>{{t:certifications.pending}}</h4>
+                <ul class="certification-pending-list">{{html:pendingCertifications}}</ul>
+              </div>
+              <a class="btn-outline journey-all" href="{{certificationsHref}}">{{t:certifications.all}}</a>
             </div>
           </div>
         </div>
@@ -461,6 +466,7 @@
               <a class="footer-link" href="#contact"
                 >{{t:nav.contact}}</a>
             </li>
+            <li><a class="footer-link" href="{{certificationsHref}}">{{t:certifications.title}}</a></li>
           </ul>
         </div>
         <div class="footer-social">

@@ -44,7 +44,7 @@ const projects = [
     },
     tags: ["HTML", "CSS", "JavaScript"],
     cover: "company",
-    image: { src: "assets/img/screenshots/benin-tech-labs-logo.svg", alt: { fr: "Logo du site de démonstration Bénin Tech Labs", en: "Logo of the Bénin Tech Labs demo website" } },
+    image: { logo: true, src: "assets/img/screenshots/benin-tech-labs-logo.svg", alt: { fr: "Logo du site de démonstration Bénin Tech Labs", en: "Logo of the Bénin Tech Labs demo website" } },
     github: "https://github.com/dev-Chris06/site-entreprise",
     demo: "https://dev-Chris06.github.io/site-entreprise/"
   },
@@ -176,6 +176,7 @@ const projects = [
     },
     tags: ["React Native", "Expo", "TypeScript", "SQLite"],
     cover: "budget",
+    preview: {"fr":"Dépenses, revenus et budgets, même hors ligne.","en":"Expenses, income, and budgets, even offline."},
     image: { src: "assets/img/screenshots/depenses-accueil-sombre.webp", alt: { fr: "Tableau de bord réel de Dépenses Perso en thème sombre : solde, revenus, dépenses et progression des budgets", en: "Actual Dépenses Perso dashboard in dark mode: balance, income, expenses, and budget progress" }, mobile: true },
     screenshots: [
       { src: "assets/img/screenshots/depenses-operations-clair.webp", alt: { fr: "Historique des opérations de novembre dans Dépenses Perso, avec recherche, filtres et montants regroupés par jour", en: "November transaction history in Dépenses Perso, with search, filters, and amounts grouped by day" }, caption: { fr: "Retrouver ses opérations : recherche, filtres et historique par jour.", en: "Find transactions with search, filters, and a daily history." }, mobile: true },
@@ -227,6 +228,7 @@ const projects = [
     },
     tags: ["Flutter", "Kotlin", "Astro", "Tailwind CSS"],
     cover: "mobile",
+    preview: {"fr":"Enregistrer des vidéos publiques sur son téléphone.","en":"Save public videos to a phone."},
     image: { src: "assets/img/screenshots/loady-accueil.jpg", alt: { fr: "Accueil réel de Loady 1.17.0 en thème sombre", en: "Actual Loady 1.17.0 home screen in dark mode" }, mobile: true },
     screenshots: [{ src: "assets/img/screenshots/loady-reglages.jpg", alt: { fr: "Réglages de Loady 1.17.0 en thème clair", en: "Loady 1.17.0 settings in light mode" }, mobile: true }],
     github: "https://github.com/DazBot13-boopt/dazdownloader",

@@ -17,3 +17,4 @@ jobs:
       - name: Verify committed generated pages
         run: git diff --exit-code
       - run: python3 scripts/check-site.py
+      - run: node scripts/check-certifications.cjs
