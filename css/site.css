@@ -403,7 +403,7 @@ header {
   transform: translateY(-0.4rem) rotate(-45deg);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .burger-button {
     display: block;
   }
@@ -748,9 +748,11 @@ header {
 .section-heading-row { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:clamp(1.5rem, 4svh, 2.5rem); }
 .section-heading-row > div { max-width: 38rem; }
 .section-intro { max-width: 34rem; margin:0 0 .35rem; color:var(--text-muted); line-height:1.7; }
-.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
-.project-card { min-width:0; overflow:hidden; border:1px solid var(--border); border-radius:1rem; background:var(--bg-card); box-shadow:var(--shadow-soft); transition:transform .2s ease,box-shadow .2s ease; }
-.project-card:hover { transform:translateY(-7px); box-shadow:0 22px 52px rgba(23,34,29,.13); }
+.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3rem 1.75rem; }
+.project-card { min-width:0; }
+.project-card:hover .project-cover { border-color:var(--accent); }
+.project-category { margin:0 0 .6rem; color:var(--accent); font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+
 .project-cover { position:relative; display:flex; min-height:245px; flex-direction:column; justify-content:space-between; overflow:hidden; padding:1.5rem; isolation:isolate; background:#dce7f7; color:#1a3769; }
 .project-cover::before,.project-cover::after { position:absolute; z-index:-1; content:""; border:1px solid currentColor; border-radius:50%; opacity:.16; }
 .project-cover::before { width:20rem; height:20rem; right:-4rem; top:-8rem; }
@@ -764,11 +766,10 @@ header {
 .project-cover--budget { color:#3a1f5c; background:linear-gradient(135deg,#ece3f8,#c9b3ea 65%,#efe8f9); }
 .cover-label { align-self:flex-start; max-width:80%; padding:.4rem .65rem; border:1px solid currentColor; border-radius:99px; font-size:.72rem; font-weight:650; letter-spacing:.04em; }
 .cover-title { max-width:14ch; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.7rem,3.8vw,2.6rem); line-height:1.05; font-weight:600; }
-/* Couvertures de la grille : leur hauteur suit celle de l'écran pour que les deux premiers projets
-   tiennent sur un portable (les fiches projet gardent leur grande couverture). */
-.project-card .project-cover { min-height:clamp(8rem, 22svh, 245px); gap:.5rem; padding:clamp(1rem, 2.4svh, 1.5rem) 1.5rem; }
+/* Large preview tiles, with the project description below the visual. */
+
 .project-card .cover-title { max-width:18ch; font-size:clamp(1.5rem, min(3.8vw, 5.2svh), 2.6rem); }
-.project-body { padding:1.4rem 1.5rem 1.5rem; }
+.project-body { padding:1.4rem .2rem 0; }
 .project-title { margin:0 0 .65rem; color:var(--text-primary); font-size:1.3rem; letter-spacing:-.025em; }
 .project-description { min-height:3.5em; margin:0; color:var(--text-muted); line-height:1.65; }
 .project-tags,.tech-grid { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
@@ -804,7 +805,7 @@ header {
 .project-detail-footer { margin-top:3rem; padding:1.5rem; border-top:1px solid var(--border); text-align:center; color:var(--text-muted); }
 .not-found { padding:8rem 0; text-align:center; }
 .not-found-description { color:var(--text-muted); }
-@media(max-width:760px){ .section-heading-row { display:block; } .section-intro { margin-top:1rem; } .projects-grid { grid-template-columns:1fr; } .project-overview-layout,.project-detail-grid { grid-template-columns:1fr; } .project-cover { min-height:210px; } .project-card .project-cover { min-height:clamp(8rem, 22svh, 210px); } }
+@media(max-width:760px){ .section-heading-row { display:block; } .section-intro { margin-top:1rem; } .projects-grid { grid-template-columns:1fr; } .project-overview-layout,.project-detail-grid { grid-template-columns:1fr; } .project-cover { min-height:210px; } }
 @media(prefers-reduced-motion:reduce){ .project-card { transition:none; } }
 
 /* Actual captures, using the existing card surfaces and theme. */
@@ -822,18 +823,31 @@ header {
 .project-capture-figure figcaption { margin-top: .75rem; color: var(--text-muted); font-size: .95rem; line-height: 1.6; }
 
 /* Selected card previews: wide web captures, composed mobile views and padded logos. */
-.project-card .project-cover { min-height: clamp(15rem, 30svh, 18rem); }
+.project-card .project-cover {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  transition: border-color .2s ease;
+}
+.project-card .project-cover.has-screenshot:not(.mobile-project-preview) { padding: 0; }
+.project-card .project-cover:not(.has-screenshot) { justify-content: center; align-items: center; text-align: center; }
+.project-card .project-cover:not(.has-screenshot) .cover-label { align-self: center; }
+.project-card .project-cover:not(.has-screenshot) .cover-title { max-width: 16ch; }
 .project-card .has-screenshot:not(.mobile-project-preview):not(.logo-project-preview) .project-capture {
   object-fit: cover;
   object-position: top center;
 }
 .project-card .project-cover.mobile-project-preview {
   display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   align-items: center;
   gap: 1.25rem;
-  height: clamp(15rem, 30svh, 18rem);
+  height: auto;
   padding: 1.2rem;
   color: #edf3ff;
   background: linear-gradient(135deg, #10223d, #213e67);
@@ -856,6 +870,8 @@ header {
   .project-preview-copy p { font-size: .85rem; }
 }
 
+@media (prefers-reduced-motion: reduce) { .project-card .project-cover { transition: none; } }
+
 /* --- src/css/skills.css --- */
 .skills-section { background:color-mix(in srgb, var(--bg-secondary) 72%, transparent); }
 .skills-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:2rem; align-items:start; }
@@ -877,8 +893,7 @@ header {
   background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
 }
 
-/* Titre au-dessus (comme Projets et Services), puis formation et certifications côte à côte :
-   la section entière tient sur un écran de portable. */
+/* Education timeline and current training; earned credentials have their own section. */
 .journey-groups {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -900,9 +915,9 @@ header {
 .journey-timeline {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 3svh, 1.75rem);
+  gap: 2.5rem;
   margin: 0;
-  padding: 0 0 0 1.5rem;
+  padding: .25rem 0 .5rem 2rem;
   border-left: 2px solid var(--border);
   list-style: none;
 }
@@ -914,7 +929,7 @@ header {
 .journey-item::before {
   position: absolute;
   top: 0.3rem;
-  left: calc(-1.5rem - 7px);
+  left: calc(-2rem - 7px);
   width: 0.75rem;
   height: 0.75rem;
   border: 2px solid var(--accent);
@@ -1044,13 +1059,15 @@ header {
 .credential-filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .credential-filters label { display: flex; flex-direction: column; gap: .45rem; color: var(--text-muted); font-size: .95rem; }
 .credential-filters select { min-height: 2.75rem; max-width: 100%; padding: .6rem .8rem; border: 1px solid var(--field-border); border-radius: .5rem; background: var(--field-bg); color: var(--text-primary); font: inherit; }
-.credential-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.credential-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.certifications-section { background: color-mix(in srgb, var(--bg-secondary) 72%, transparent); }
 .credential-gallery .credential-card { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 0; overflow: hidden; }
-.credential-preview { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 1.25rem; background: #fff; }
-.credential-preview .certification-badge { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease; }
+.credential-preview { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 1.5rem; background: #fff; }
+.credential-preview .certification-badge { width: 100%; height: 100%; max-width: 192px; margin: 0 auto; object-fit: contain; transition: transform .2s ease; }
 .credential-preview:hover .certification-badge { transform: scale(1.035); }
-.credential-preview > span { position: absolute; bottom: .65rem; left: 50%; transform: translateX(-50%); max-width: 90%; padding: .35rem .65rem; border-radius: .4rem; background: #10243d; color: #fff; font-size: .85rem; text-align: center; }
+.credential-preview > span { position: absolute; top: .65rem; right: .65rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .4rem; background: #10243d; color: #fff; font-size: 1.3rem; }
 .credential-card .certification-body { padding: 1.25rem; }
+.credential-card .certification-title { font-size: 1rem; }
 .credential-type { color: var(--accent); font-size: .85rem; margin: 0 0 .7rem; }
 .credential-note { margin: 1.5rem 0; color: var(--text-muted); font-size: .92rem; line-height: 1.7; max-width: 80ch; }
 .credentials-pending { margin-top: 2.5rem; }
@@ -1065,6 +1082,9 @@ header {
 .credential-dialog figcaption { max-width: 65ch; margin: 1rem auto 0; color: var(--text-muted); text-align: center; font-size: .9rem; line-height: 1.6; }
 .credential-modal-open { overflow: hidden; }
 [hidden] { display: none !important; }
+@media (max-width: 1000px) {
+  .credential-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
   .credential-gallery { grid-template-columns: 1fr; }
   .credential-dialog { padding: 1rem; }

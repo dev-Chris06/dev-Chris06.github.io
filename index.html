@@ -78,6 +78,7 @@
     <script defer src="./js/utils.js"></script>
     <script defer src="./js/main.js"></script>
     <script defer src="./js/contact.js"></script>
+    <script defer src="./js/certifications.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Passer au contenu</a>
@@ -118,6 +119,7 @@
                 <a class="nav-link" href="#skills"
                   >Compétences</a>
               </li>
+              <li><a class="nav-link" href="#certifications">Certifications</a></li>
               <li>
                 <a class="nav-link" href="#journey"
                   >Parcours</a>
@@ -236,6 +238,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--vault has-screenshot" style="view-transition-name: cover-password-manager"><img class="project-capture" src="./assets/img/screenshots/password-manager-coffre.png" alt="Capture réelle du coffre Password Manager avec des données fictives" loading="lazy" decoding="async" /></div>
               <div class="project-body">
+                <p class="project-category">Application web full stack</p>
                 <h3 class="project-title">Password Manager</h3>
                 <p class="project-description">Coffre personnel auto-hébergé : mots de passe chiffrés côté client, double authentification et extension Chrome.</p>
                 <div class="project-tags"><span class="project-tag">Symfony</span><span class="project-tag">TypeScript</span><span class="project-tag">WebCrypto</span><span class="project-tag">MySQL</span></div>
@@ -245,6 +248,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--budget has-screenshot mobile-project-preview" style="view-transition-name: cover-expense-tracker"><img class="project-capture" src="./assets/img/screenshots/depenses-accueil-sombre.webp" alt="Tableau de bord réel de Dépenses Perso en thème sombre : solde, revenus, dépenses et progression des budgets" loading="lazy" decoding="async" /><div class="project-preview-copy"><span class="project-preview-kind">Application mobile React Native</span><strong>Dépenses Perso</strong><p>Dépenses, revenus et budgets, même hors ligne.</p></div></div>
               <div class="project-body">
+                <p class="project-category">Application mobile React Native</p>
                 <h3 class="project-title">Dépenses Perso — suivi de budget</h3>
                 <p class="project-description">Application Android de budget personnel : dépenses, revenus, budgets et statistiques hors ligne, sans compte, avec sauvegardes et export CSV.</p>
                 <div class="project-tags"><span class="project-tag">React Native</span><span class="project-tag">Expo</span><span class="project-tag">TypeScript</span><span class="project-tag">SQLite</span></div>
@@ -254,6 +258,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--agency" style="view-transition-name: cover-vehicules-saas" aria-hidden="true"><span class="cover-label">Application métier</span><span class="cover-title">Véhicules SaaS — location et vente</span></div>
               <div class="project-body">
+                <p class="project-category">Application métier</p>
                 <h3 class="project-title">Véhicules SaaS — location et vente</h3>
                 <p class="project-description">Application web pour les entreprises de location et de vente de véhicules à Cotonou et Abomey-Calavi : parc, réservations, contrats PDF et abonnements.</p>
                 <div class="project-tags"><span class="project-tag">Symfony</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Twig</span><span class="project-tag">PHPUnit</span></div>
@@ -263,6 +268,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--mobile has-screenshot mobile-project-preview" style="view-transition-name: cover-loady"><img class="project-capture" src="./assets/img/screenshots/loady-accueil.jpg" alt="Accueil réel de Loady 1.17.0 en thème sombre" loading="lazy" decoding="async" /><div class="project-preview-copy"><span class="project-preview-kind">Application Android et site de présentation</span><strong>Loady</strong><p>Enregistrer des vidéos publiques sur son téléphone.</p></div></div>
               <div class="project-body">
+                <p class="project-category">Application Android et site de présentation</p>
                 <h3 class="project-title">Loady</h3>
                 <p class="project-description">Application Android développée en équipe pour enregistrer des vidéos publiques sur son téléphone, avec choix du format et historique. J’ai aussi conçu son site de présentation.</p>
                 <div class="project-tags"><span class="project-tag">Flutter</span><span class="project-tag">Kotlin</span><span class="project-tag">Astro</span><span class="project-tag">Tailwind CSS</span></div>
@@ -272,6 +278,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--agency" style="view-transition-name: cover-digitech" aria-hidden="true"><span class="cover-label">Site vitrine bilingue</span><span class="cover-title">DIGITECH — site d’agence</span></div>
               <div class="project-body">
+                <p class="project-category">Site vitrine bilingue</p>
                 <h3 class="project-title">DIGITECH — site d’agence</h3>
                 <p class="project-description">Site vitrine d’une agence de digitalisation, réalisé lors d’un projet tutoré, en français et en anglais.</p>
                 <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JavaScript</span></div>
@@ -281,6 +288,7 @@
             <article class="project-card">
               <div class="project-cover project-cover--company has-screenshot logo-project-preview" style="view-transition-name: cover-site-vitrine"><img class="project-capture" src="./assets/img/screenshots/benin-tech-labs-logo.svg" alt="Logo du site de démonstration Bénin Tech Labs" loading="lazy" decoding="async" /></div>
               <div class="project-body">
+                <p class="project-category">Site multipage</p>
                 <h3 class="project-title">Bénin Tech Labs — site vitrine</h3>
                 <p class="project-description">Site multipage pour présenter des services de conseil IT et de développement logiciel.</p>
                 <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JavaScript</span></div>
@@ -335,12 +343,26 @@
           </div>
         </div>
       </section>
+      <section id="certifications" class="home-section certifications-section" aria-labelledby="certifications-title">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-kicker">Certifications</p>
+              <h2 id="certifications-title" class="section-title">Mes compétences attestées.</h2>
+            </div>
+          </div>
+          <ul class="credential-gallery credential-gallery--home"><li class="certification-card credential-card" data-domain="network" data-document-type="badge"><a class="credential-preview" href="./assets/img/badges/ccna-switching-routing-wireless.webp" data-credential-preview data-title="CCNA: Switching, Routing, and Wireless Essentials" aria-label="Agrandir le badge : CCNA: Switching, Routing, and Wireless Essentials"><img class="certification-badge" src="./assets/img/badges/ccna-switching-routing-wireless.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></a><div class="certification-body"><p class="credential-type">Badge de cours · Réseaux</p><h3 class="certification-title" lang="en">CCNA: Switching, Routing, and Wireless Essentials</h3><p class="certification-meta">Cisco Networking Academy · <time datetime="2026-02-19">Février 2026</time></p><a class="certification-link" href="https://www.credly.com/badges/6f99de03-e378-4d80-9f4c-f8ba3d4e1d96/public_url" target="_blank" rel="noopener">Vérifier sur Credly<span class="visually-hidden"> : CCNA: Switching, Routing, and Wireless Essentials</span></a></div></li>
+<li class="certification-card credential-card" data-domain="network" data-document-type="badge"><a class="credential-preview" href="./assets/img/badges/ccna-introduction-to-networks.webp" data-credential-preview data-title="CCNA: Introduction to Networks" aria-label="Agrandir le badge : CCNA: Introduction to Networks"><img class="certification-badge" src="./assets/img/badges/ccna-introduction-to-networks.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></a><div class="certification-body"><p class="credential-type">Badge de cours · Réseaux</p><h3 class="certification-title" lang="en">CCNA: Introduction to Networks</h3><p class="certification-meta">Cisco Networking Academy · <time datetime="2025-06-19">Juin 2025</time></p><a class="certification-link" href="https://www.credly.com/badges/bad1cc05-98b6-4a2a-bf35-5f38e4f22016/public_url" target="_blank" rel="noopener">Vérifier sur Credly<span class="visually-hidden"> : CCNA: Introduction to Networks</span></a></div></li></ul>
+          <p class="credential-note">Les documents présentés ici sont des badges de cours Cisco Networking Academy. Ils ne correspondent pas à la certification professionnelle CCNA complète.</p>
+          <a class="btn-outline journey-all" href="./certifications.html">Voir toutes mes certifications et attestations</a>
+        </div>
+      </section>
       <section id="journey" class="home-section journey-section">
         <div class="container">
           <div class="section-heading-row">
             <div>
               <p class="section-kicker">Parcours</p>
-              <h2 class="section-title">Formation et certifications.</h2>
+              <h2 class="section-title">Mon parcours de formation.</h2>
             </div>
           </div>
           <div class="journey-groups">
@@ -360,16 +382,8 @@
               </ol>
             </div>
             <div class="journey-group">
-              <h3 id="journey-certifications" class="journey-group-label">Certifications et attestations</h3>
-              <ul class="certification-list" aria-labelledby="journey-certifications">
-<li class="certification-card" data-domain="network" data-document-type="badge"><img class="certification-badge" src="./assets/img/badges/ccna-switching-routing-wireless.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><div class="certification-body"><p class="certification-title" lang="en">CCNA: Switching, Routing, and Wireless Essentials</p><p class="certification-meta">Cisco Networking Academy · <time datetime="2026-02-19">Février 2026</time></p><a class="certification-link" href="https://www.credly.com/badges/6f99de03-e378-4d80-9f4c-f8ba3d4e1d96/public_url" target="_blank" rel="noopener">Vérifier sur Credly<span class="visually-hidden"> : CCNA: Switching, Routing, and Wireless Essentials</span></a></div></li>
-<li class="certification-card" data-domain="network" data-document-type="badge"><img class="certification-badge" src="./assets/img/badges/ccna-introduction-to-networks.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><div class="certification-body"><p class="certification-title" lang="en">CCNA: Introduction to Networks</p><p class="certification-meta">Cisco Networking Academy · <time datetime="2025-06-19">Juin 2025</time></p><a class="certification-link" href="https://www.credly.com/badges/bad1cc05-98b6-4a2a-bf35-5f38e4f22016/public_url" target="_blank" rel="noopener">Vérifier sur Credly<span class="visually-hidden"> : CCNA: Introduction to Networks</span></a></div></li>
-              </ul>
-              <div class="journey-pending">
-                <h4>Formation en cours</h4>
-                <ul class="certification-pending-list"><li class="certification-pending"><p class="certification-title" lang="en">CCNA: Enterprise Networking, Security, and Automation</p><p class="certification-meta">Cisco Networking Academy · En cours</p></li></ul>
-              </div>
-              <a class="btn-outline journey-all" href="./certifications.html">Voir toutes mes certifications et attestations</a>
+              <h3 id="journey-training" class="journey-group-label">Formation en cours</h3>
+              <ul class="certification-pending-list" aria-labelledby="journey-training"><li class="certification-pending"><p class="certification-title" lang="en">CCNA: Enterprise Networking, Security, and Automation</p><p class="certification-meta">Cisco Networking Academy · En cours</p></li></ul>
             </div>
           </div>
         </div>
@@ -549,6 +563,10 @@
           </div>
         </div>
       </section>
+      <dialog class="credential-dialog" id="credential-dialog" aria-labelledby="credential-dialog-title" aria-describedby="credential-dialog-note">
+        <div class="credential-dialog-header"><h2 id="credential-dialog-title"></h2><button class="btn-outline" type="button" data-credential-close autofocus>Fermer</button></div>
+        <figure><img id="credential-full" alt="" /><figcaption id="credential-dialog-note">Aperçu du badge de cours. Le lien Credly permet de vérifier les informations auprès de l’organisme émetteur.</figcaption></figure>
+      </dialog>
     </main>
     <button class="back-to-top" type="button" data-back-to-top hidden aria-label="Retour en haut de page">
       <span aria-hidden="true">↑</span>

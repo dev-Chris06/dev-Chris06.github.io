@@ -46,7 +46,7 @@ portfolio/
     ├── apple-touch-icon.png   # Icône de l’écran d’accueil iPhone/iPad (180 × 180)
     ├── icons/                 # Logos des technologies (SVG servis par le site)
     └── img/                   # Images de partage social (og-image.png, og-image-en.png, og/<slug>.png)
-        └── badges/            # Badges des certifications (WebP 192 × 192, affichés en 72 px)
+        └── badges/            # Badges des certifications (WebP 192 × 192, aperçus agrandissables)
 ```
 
 Le CV n’est pas encore fourni. Ajouter le fichier avant de réintroduire un lien de téléchargement.
@@ -296,14 +296,14 @@ avec écran vertical et court contexte pour les applications mobiles (champ
 Les fiches conservent les images complètes ; les originaux ne sont pas recadrés.
 
 La licence reste regroupée sur 2024–2027 dans `src/journey.js`. La sélection de
-badges obtenus sur l’accueil et les pages `/certifications.html` et
+badges obtenus dans la section Certifications de l’accueil et les pages `/certifications.html` et
 `/en/certifications.html` utilisent la même liste `certifications`. Les formations
 en cours sont rendues séparément. Les nouveaux badges obtenus exigent une date,
 un lien de vérification et une image existante. Les documents actuellement
 affichés sont des badges de cours Cisco, pas une certification CCNA complète.
 
-`js/certifications.js` filtre les badges et agrandit les images dans un dialogue
-natif. Sans JavaScript ou sans prise en charge du dialogue, les liens ouvrent
+`js/certifications.js` agrandit les images dans un dialogue natif sur l’accueil
+et dans la galerie. Il filtre aussi les badges sur la page dédiée. Sans JavaScript ou sans prise en charge du dialogue, les liens ouvrent
 toujours les images originales. Le bouton Fermer, Échap et un clic sur le fond
 ferment le dialogue. Aucun document personnel supplémentaire ni PDF n’est ajouté.
 

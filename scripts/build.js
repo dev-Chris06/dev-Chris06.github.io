@@ -248,6 +248,7 @@ function buildProjectCards(page) {
       return `            <article class="project-card">
               ${projectVisual(page, project)}
               <div class="project-body">
+                <p class="project-category">${escapeHtml(localized(project, "kind", lang))}</p>
                 <h3 class="project-title">${title}</h3>
                 <p class="project-description">${escapeHtml(localized(project, "description", lang))}</p>
                 <div class="project-tags">${tags}</div>
@@ -307,7 +308,7 @@ function buildCertifications(page, { gallery = false, pending = false } = {}) {
       const src = escapeHtml(relativeLink(page.path, `assets/img/badges/${cert.image}`));
       const image = `<img class="certification-badge" src="${src}" alt="" width="192" height="192" loading="lazy" decoding="async">`;
       const preview = gallery
-        ? `<a class="credential-preview" href="${src}" data-credential-preview data-title="${title}" aria-label="${escapeHtml(t(lang, "certifications.enlarge"))} : ${title}">${image}<span>${escapeHtml(t(lang, "certifications.enlarge"))}</span></a>`
+        ? `<a class="credential-preview" href="${src}" data-credential-preview data-title="${title}" aria-label="${escapeHtml(t(lang, "certifications.enlarge"))} : ${title}">${image}<span aria-hidden="true">⤢</span></a>`
         : image;
       const heading = gallery ? `<h3 class="certification-title" lang="en">${title}</h3>` : `<p class="certification-title" lang="en">${title}</p>`;
       const type = gallery ? `<p class="credential-type">${escapeHtml(t(lang, "certifications.courseBadge"))} · ${escapeHtml(t(lang, "certifications.network"))}</p>` : "";
@@ -365,7 +366,7 @@ function homeVars(page) {
   return {
     projectCards: buildProjectCards(page),
     education: buildEducation(page.lang),
-    certifications: buildCertifications(page),
+    certifications: buildCertifications(page, { gallery: true }),
     pendingCertifications: buildCertifications(page, { pending: true }),
     jsonLd: `<script type="application/ld+json">\n${scriptJson(jsonLd)}\n    </script>`,
   };

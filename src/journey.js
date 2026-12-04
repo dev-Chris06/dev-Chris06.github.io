@@ -5,7 +5,7 @@
  * Formation : du plus récent au plus ancien. `end` est l'année de fin, prévue si `inProgress`.
  * Certifications : du plus récent au plus ancien ; une certification en cours n'a ni date,
  * ni lien, ni image. `issued` est la date de délivrance (AAAA-MM-JJ, celle de la page Credly).
- * `image` : badge enregistré dans assets/img/badges/ (192 × 192 px, WebP), affiché en 72 px.
+ * `image` : badge enregistré dans assets/img/badges/ (192 × 192 px, WebP), aperçu en carte agrandissable.
  */
 
 const education = [

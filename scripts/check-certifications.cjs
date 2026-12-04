@@ -18,7 +18,7 @@ class Element {
   removeAttribute(name) { delete this[name]; }
 }
 
-function setup({ modalSupported = true } = {}) {
+function setup({ modalSupported = true, filtersPresent = true } = {}) {
   const cards = [new Element({ dataset: { domain: 'network', documentType: 'badge' } }), new Element({ dataset: { domain: 'network', documentType: 'badge' } })];
   const domain = new Element();
   const type = new Element();
@@ -39,6 +39,9 @@ function setup({ modalSupported = true } = {}) {
     ['[data-credential-filters]', filters], ['#credential-dialog', dialog],
     ['#credential-dialog-title', title], ['#credential-full', image],
   ]);
+  if (!filtersPresent) {
+    ['#credential-domain', '#credential-type', '#credential-empty', '[data-credential-filters]'].forEach(selector => selectors.delete(selector));
+  }
   const document = {
     querySelector: (selector) => selectors.get(selector),
     querySelectorAll: (selector) => selector === '.credential-card' ? cards : [link],
@@ -87,6 +90,13 @@ page.link.emit('click');
 page.dialog.close();
 assert.equal(page.image.src, undefined);
 assert.equal(page.locked.size, 0);
+
+// The homepage has previews without the dedicated gallery's filters.
+const homepage = setup({ filtersPresent: false });
+assert.equal(homepage.link.emit('click').prevented, true);
+assert.equal(homepage.dialog.open, true);
+homepage.close.emit('click');
+assert.equal(homepage.locked.size, 0);
 
 const fallback = setup({ modalSupported: false });
 assert.equal(fallback.link.emit('click').prevented, false, 'Unsupported dialogs retain normal image navigation');

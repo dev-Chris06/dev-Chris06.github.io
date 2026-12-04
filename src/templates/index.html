@@ -22,6 +22,7 @@
     <script defer src="{{root}}js/utils.js"></script>
     <script defer src="{{root}}js/main.js"></script>
     <script defer src="{{root}}js/contact.js"></script>
+    <script defer src="{{root}}js/certifications.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">{{t:nav.skip}}</a>
@@ -62,6 +63,7 @@
                 <a class="nav-link" href="#skills"
                   >{{t:nav.skills}}</a>
               </li>
+              <li><a class="nav-link" href="#certifications">{{t:nav.certifications}}</a></li>
               <li>
                 <a class="nav-link" href="#journey"
                   >{{t:nav.journey}}</a>
@@ -220,6 +222,19 @@
           </div>
         </div>
       </section>
+      <section id="certifications" class="home-section certifications-section" aria-labelledby="certifications-title">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <p class="section-kicker">{{t:nav.certifications}}</p>
+              <h2 id="certifications-title" class="section-title">{{t:certifications.heading}}</h2>
+            </div>
+          </div>
+          <ul class="credential-gallery credential-gallery--home">{{html:certifications}}</ul>
+          <p class="credential-note">{{t:certifications.note}}</p>
+          <a class="btn-outline journey-all" href="{{certificationsHref}}">{{t:certifications.all}}</a>
+        </div>
+      </section>
       <section id="journey" class="home-section journey-section">
         <div class="container">
           <div class="section-heading-row">
@@ -236,15 +251,8 @@
               </ol>
             </div>
             <div class="journey-group">
-              <h3 id="journey-certifications" class="journey-group-label">{{t:journey.certifications}}</h3>
-              <ul class="certification-list" aria-labelledby="journey-certifications">
-{{html:certifications}}
-              </ul>
-              <div class="journey-pending">
-                <h4>{{t:certifications.pending}}</h4>
-                <ul class="certification-pending-list">{{html:pendingCertifications}}</ul>
-              </div>
-              <a class="btn-outline journey-all" href="{{certificationsHref}}">{{t:certifications.all}}</a>
+              <h3 id="journey-training" class="journey-group-label">{{t:certifications.pending}}</h3>
+              <ul class="certification-pending-list" aria-labelledby="journey-training">{{html:pendingCertifications}}</ul>
             </div>
           </div>
         </div>
@@ -424,6 +432,10 @@
           </div>
         </div>
       </section>
+      <dialog class="credential-dialog" id="credential-dialog" aria-labelledby="credential-dialog-title" aria-describedby="credential-dialog-note">
+        <div class="credential-dialog-header"><h2 id="credential-dialog-title"></h2><button class="btn-outline" type="button" data-credential-close autofocus>{{t:certifications.close}}</button></div>
+        <figure><img id="credential-full" alt="" /><figcaption id="credential-dialog-note">{{t:certifications.previewNote}}</figcaption></figure>
+      </dialog>
     </main>
     <button class="back-to-top" type="button" data-back-to-top hidden aria-label="{{t:nav.backTop}}">
       <span aria-hidden="true">↑</span>

@@ -4,8 +4,7 @@
   background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
 }
 
-/* Titre au-dessus (comme Projets et Services), puis formation et certifications côte à côte :
-   la section entière tient sur un écran de portable. */
+/* Education timeline and current training; earned credentials have their own section. */
 .journey-groups {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -27,9 +26,9 @@
 .journey-timeline {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 3svh, 1.75rem);
+  gap: 2.5rem;
   margin: 0;
-  padding: 0 0 0 1.5rem;
+  padding: .25rem 0 .5rem 2rem;
   border-left: 2px solid var(--border);
   list-style: none;
 }
@@ -41,7 +40,7 @@
 .journey-item::before {
   position: absolute;
   top: 0.3rem;
-  left: calc(-1.5rem - 7px);
+  left: calc(-2rem - 7px);
   width: 0.75rem;
   height: 0.75rem;
   border: 2px solid var(--accent);
@@ -171,13 +170,15 @@
 .credential-filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .credential-filters label { display: flex; flex-direction: column; gap: .45rem; color: var(--text-muted); font-size: .95rem; }
 .credential-filters select { min-height: 2.75rem; max-width: 100%; padding: .6rem .8rem; border: 1px solid var(--field-border); border-radius: .5rem; background: var(--field-bg); color: var(--text-primary); font: inherit; }
-.credential-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.credential-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.certifications-section { background: color-mix(in srgb, var(--bg-secondary) 72%, transparent); }
 .credential-gallery .credential-card { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 0; overflow: hidden; }
-.credential-preview { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 1.25rem; background: #fff; }
-.credential-preview .certification-badge { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease; }
+.credential-preview { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 1.5rem; background: #fff; }
+.credential-preview .certification-badge { width: 100%; height: 100%; max-width: 192px; margin: 0 auto; object-fit: contain; transition: transform .2s ease; }
 .credential-preview:hover .certification-badge { transform: scale(1.035); }
-.credential-preview > span { position: absolute; bottom: .65rem; left: 50%; transform: translateX(-50%); max-width: 90%; padding: .35rem .65rem; border-radius: .4rem; background: #10243d; color: #fff; font-size: .85rem; text-align: center; }
+.credential-preview > span { position: absolute; top: .65rem; right: .65rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .4rem; background: #10243d; color: #fff; font-size: 1.3rem; }
 .credential-card .certification-body { padding: 1.25rem; }
+.credential-card .certification-title { font-size: 1rem; }
 .credential-type { color: var(--accent); font-size: .85rem; margin: 0 0 .7rem; }
 .credential-note { margin: 1.5rem 0; color: var(--text-muted); font-size: .92rem; line-height: 1.7; max-width: 80ch; }
 .credentials-pending { margin-top: 2.5rem; }
@@ -192,6 +193,9 @@
 .credential-dialog figcaption { max-width: 65ch; margin: 1rem auto 0; color: var(--text-muted); text-align: center; font-size: .9rem; line-height: 1.6; }
 .credential-modal-open { overflow: hidden; }
 [hidden] { display: none !important; }
+@media (max-width: 1000px) {
+  .credential-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 700px) {
   .credential-gallery { grid-template-columns: 1fr; }
   .credential-dialog { padding: 1rem; }
